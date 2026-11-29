@@ -41,6 +41,8 @@
     @media(max-width:550px){.hero h1{font-size:45px}.lead{font-size:15px}.feature-grid,.webtool-grid,.notice-grid{grid-template-columns:1fr}.section-head{display:block}.section-head .link{display:inline-block;margin-top:14px}.download-panel{grid-template-columns:1fr;padding:24px}.download-side{align-items:stretch}.download-side .btn{width:100%}.download-side small{text-align:center}.logo{font-size:20px}.nav-cta{padding:10px 12px}.release{gap:10px;padding:15px}.window{border-radius:18px}footer{margin-top:20px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
   .jjung-brand-icon{display:inline-block;width:36px;height:36px;border-radius:9px;object-fit:contain;vertical-align:middle;flex:none;margin-right:7px;box-shadow:none} .logo .jjung-brand-icon{width:41px;height:41px;border-radius:13px;margin-right:0} .footer-inner .jjung-brand-icon{width:31px;height:31px;border-radius:9px}
+
+    .cube-feature{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:36px;padding:38px;border:1px solid #34535c;border-radius:24px;background:radial-gradient(ellipse at 83% 30%,rgba(55,145,139,.16),transparent 65%),linear-gradient(135deg,#142237,#0e1929)}.cube-feature h2{font-size:clamp(28px,4vw,42px);line-height:1.22;margin:12px 0 16px;word-break:keep-all}.cube-feature .cube-lead{font-size:15px;color:#b5c5d8;line-height:1.85;word-break:keep-all}.cube-points{display:grid;gap:16px;margin-top:24px}.cube-point{display:flex;gap:12px;align-items:flex-start}.cube-point b{display:block;font-size:14px;color:#e6f3fc;margin-bottom:4px}.cube-point small{display:block;font-size:12px;line-height:1.7;color:#a3b5cc;word-break:keep-all}.cube-index{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid #36605f;color:var(--mint);font-size:11px;font-weight:800}.cube-demo{min-width:0;padding:20px;border-radius:20px;border:1px solid #30495b;background:#0a1523}.cube-demo-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#93a8c1;letter-spacing:.08em;font-weight:800}.cube-demo svg{width:100%;max-height:235px;display:block;margin:12px auto}.cube-modes{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.cube-modes span{border:1px solid #324b60;background:#142337;border-radius:8px;padding:8px 11px;color:#c3d7e9;font-size:11px;font-weight:700}.cube-demo-note{font-size:11px;line-height:1.6;color:#91a5bd;text-align:center;margin:14px 0 0}.cube-feature .cube-caveat{font-size:11px;line-height:1.7;color:#91a5bd;margin:20px 0 0;word-break:keep-all}@media(max-width:800px){.cube-feature{grid-template-columns:1fr;padding:26px;gap:26px}.cube-demo{max-width:480px;width:100%;justify-self:center}}@media(max-width:550px){.cube-feature{padding:20px}.cube-demo{padding:14px}.cube-feature h2{font-size:30px}}
 </style>
 </head>
 <body>
@@ -62,8 +64,8 @@
       <h1>아이온2 PvP<br><span>실시간 장비 정보조회</span></h1>
       <p class="lead">쭝터기(JJUNGTEOGI)는 한국에서 개발한 아이온2 PvP 실시간 상대 장비 정보조회 프로그램입니다. 교전 중 상대 장비·세트 정보를 확인하고 최근 교전과 RP 증감을 한 화면에서 관리하세요. 장비 조회는 프로그램 설치 후 이용할 수 있습니다.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" id="hero-download" href="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.135/Jjungteogi.exe" rel="noopener noreferrer">↓ 최신 버전 다운로드</a>
-        <a class="btn btn-secondary" href="equipment.html">실시간 장비조회 기능 →</a><a class="btn btn-secondary" href="schedule.html">어비스 일정 ↗</a>
+        <a class="btn btn-primary" id="hero-download" href="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.136/Jjungteogi.exe" rel="noopener noreferrer">↓ 최신 버전 다운로드</a>
+        <a class="btn btn-secondary" href="equipment.html">실시간 장비조회 기능 →</a><a class="btn btn-secondary" href="schedule.html">어비스 일정 ↗</a><a class="btn btn-secondary" href="#hidden-cube">히든큐브 기능 →</a>
       </div>
       <div class="meta"><span>Windows 64-bit</span><span>무료 배포</span><span>한국에서 개발·배포</span><span>아이온2 한국 서버 기준</span></div>
     </div>
@@ -84,6 +86,37 @@
         <div class="kicker">ABOUT JJUNGTEOGI</div>
         <h2>한국에서 만든 아이온2 PvP 실시간 장비조회 프로그램</h2>
         <p>쭝터기는 대한민국에서 개인 개발·배포하는 한국어 아이온2 PvP 유틸리티입니다. 중국에서 만든 프로그램이 아니며, 아이온2 한국 서버 이용자를 위한 비공식 도구입니다. 프로그램은 이 홈페이지와 연결된 GitHub 저장소에서 무료로 배포합니다.</p>
+      </div>
+    </div>
+  </section>
+  <section id="hidden-cube" class="section" aria-labelledby="cube-heading">
+    <div class="container">
+      <div class="cube-feature">
+        <div>
+          <div class="kicker">NEW · v0.9.136 / HIDDEN CUBE</div>
+          <h2 id="cube-heading">히든큐브, <span style="color:var(--mint)">한눈에 보는 탐색 가이드</span></h2>
+          <p class="cube-lead">게임 화면 위에 표시되는 전용 HUD로 히든큐브 탐색을 보조합니다. 원하는 방식으로 안내 화면을 설정하세요.</p>
+          <div class="cube-points">
+            <div class="cube-point"><span class="cube-index">01</span><div><b>방향 · 거리 안내</b><small>수신한 위치 정보를 바탕으로 목표 방향과 거리를 표시합니다.</small></div></div>
+            <div class="cube-point"><span class="cube-index">02</span><div><b>3가지 HUD 스타일</b><small>레이더, 화살표, 통합 모드 중 원하는 형태를 선택할 수 있습니다.</small></div></div>
+            <div class="cube-point"><span class="cube-index">03</span><div><b>나만의 오버레이</b><small>HUD 위치, 크기, 배경 불투명도를 조절하고 편집 해제 시 게임 입력을 우선합니다.</small></div></div>
+          </div>
+          <p class="cube-caveat">위치·방향 정보의 수신 상태와 게임 환경에 따라 안내가 달라질 수 있습니다.</p>
+        </div>
+        <div class="cube-demo" role="img" aria-label="히든큐브 HUD 개념도: 목표 방향을 화살표로 표시하는 레이더">
+          <div class="cube-demo-head"><span>JJUNGTEOGI · CUBE NAVI</span><span style="color:var(--mint)">HUD</span></div>
+          <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="150" cy="120" r="100" fill="#0c1c2b" stroke="#365869"/>
+            <g fill="none" stroke="#294554"><circle cx="150" cy="120" r="72"/><circle cx="150" cy="120" r="40"/><path d="M50 120h200M150 20v200" stroke-dasharray="4 6"/></g>
+            <path d="M150 120 L181 25 A100 100 0 0 1 241 79 Z" fill="#71e1c0" opacity=".08"/>
+            <g transform="translate(150 120) rotate(38)"><path d="M0 -55 L24 25 L0 12 L-24 25 Z" fill="#71e1c0" stroke="#b2f6e0" stroke-width="1.3"/></g>
+            <circle cx="150" cy="120" r="4" fill="#e8fff8"/>
+            <rect x="212" y="45" width="13" height="13" rx="2" transform="rotate(45 218.5 51.5)" fill="#78a9fa" stroke="#c6dcff"/>
+            <g fill="#92a9bf" font-size="10" font-family="system-ui,sans-serif" text-anchor="middle"><text x="150" y="12">N</text><text x="150" y="237">S</text><text x="39" y="123">W</text><text x="261" y="123">E</text></g>
+          </svg>
+          <div class="cube-modes"><span>레이더</span><span>화살표</span><span>통합</span></div>
+          <p class="cube-demo-note">기능 소개용 개념도 · 실제 탐지 화면 아님</p>
+        </div>
       </div>
     </div>
   </section>
@@ -111,8 +144,8 @@
     <div class="container">
       <div class="section-head"><div><div class="kicker">DOWNLOAD</div><h2>쭝터기 다운로드</h2><p class="sub">공식 GitHub Releases에 게시된 파일을 제공합니다.</p></div></div>
       <div class="download-panel">
-        <div><div class="version" id="latest-version">LATEST · v0.9.135</div><h3>쭝터기 · Windows</h3><p id="latest-detail">최신 공개 배포 정보를 불러오고 있습니다.</p></div>
-        <div class="download-side"><a class="btn btn-primary" id="download-link" href="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.135/Jjungteogi.exe" rel="noopener noreferrer">↓ 다운로드</a><small id="download-size">GitHub 공식 릴리스</small></div>
+        <div><div class="version" id="latest-version">LATEST · v0.9.136</div><h3>쭝터기 · Windows</h3><p id="latest-detail">최신 공개 배포 정보를 불러오고 있습니다.</p></div>
+        <div class="download-side"><a class="btn btn-primary" id="download-link" href="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.136/Jjungteogi.exe" rel="noopener noreferrer">↓ 다운로드</a><small id="download-size">GitHub 공식 릴리스</small></div>
       </div>
     </div>
   </section>
@@ -159,7 +192,7 @@
   var owner="sunwoqdno", repo="jjungteogi-updates";
   var api="https://api.github.com/repos/"+owner+"/"+repo+"/releases?per_page=10";
   var defaultUrl="https://github.com/"+owner+"/"+repo+"/releases";
-   var officialExe="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.135/Jjungteogi.exe";
+   var officialExe="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.136/Jjungteogi.exe";
   function el(id){return document.getElementById(id);}
   function humanBytes(num){if(typeof num!=="number"||num<=0)return "GitHub 공식 릴리스";return (num/1048576).toFixed(1)+" MB";}
   function fmtDate(s){var d=new Date(s);return isNaN(d.valueOf())?"공개일 미확인":new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Asia/Seoul"}).format(d);}
@@ -171,7 +204,7 @@
     var binary=(latest.assets||[]).find(function(a){return /\.exe$/i.test(a.name||"");});
     var link=binary&&binary.browser_download_url?binary.browser_download_url:(latest.html_url||defaultUrl);
     el("latest-version").textContent="LATEST · "+(latest.tag_name||"");
-    el("latest-detail").textContent="공개일 "+fmtDate(latest.published_at||latest.created_at)+(latest.prerelease?" · 시험 배포판":" · 최신 업데이트");
+    el("latest-detail").textContent="공개일 "+fmtDate(latest.published_at||latest.created_at)+" · 최신 업데이트";
     el("download-link").href=link;
     el("hero-download").href=link;
     el("download-size").textContent=binary?humanBytes(binary.size):"릴리스 페이지에서 파일 확인";
@@ -194,12 +227,12 @@
     var a=text("a","","버전 보기 ↗");a.href=defaultUrl;a.target="_blank";a.rel="noopener noreferrer";row.append(box,a);list.append(row);
   }
   try{
-    var cached=window.sessionStorage.getItem("jjung-releases-v0.9.135");
+    var cached=window.sessionStorage.getItem("jjung-releases-v0.9.136");
     if(cached){var value=JSON.parse(cached);if(Date.now()-value.time<600000){render(value.data);return;}}
   }catch(e){}
   fetch(api,{headers:{"Accept":"application/vnd.github+json"}})
     .then(function(resp){if(!resp.ok)throw Error("GitHub API "+resp.status);return resp.json();})
-    .then(function(data){if(!Array.isArray(data))throw Error("Invalid data");render(data);try{window.sessionStorage.setItem("jjung-releases-v0.9.135",JSON.stringify({time:Date.now(),data:data}));}catch(e){}})
+    .then(function(data){if(!Array.isArray(data))throw Error("Invalid data");render(data);try{window.sessionStorage.setItem("jjung-releases-v0.9.136",JSON.stringify({time:Date.now(),data:data}));}catch(e){}})
     .catch(fail);
 })();
 </script>
