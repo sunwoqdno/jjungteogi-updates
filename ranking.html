@@ -24,8 +24,8 @@
     .rank-card[data-rank="3"]{--metal:#efb391;--tint:#50372e}
     .rank-card[data-portrait="private"],.rank-card.has-portrait{padding-inline-end:40%}
     .rank-portrait:not([hidden]){display:grid;place-items:center;position:absolute;z-index:-1;inset:0 0 0 48%;overflow:hidden;pointer-events:none}
-    .rank-portrait img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 27%;mask-image:linear-gradient(115deg,transparent 7%,rgb(0 0 0 / .14) 20%,rgb(0 0 0 / .55) 40%,#000 64%)}
-    .rank-portrait.is-private{background:#080e18;isolation:isolate;mask-image:linear-gradient(115deg,transparent 7%,rgb(0 0 0 / .3) 28%,#000 59%)}
+    .rank-portrait img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 27%;mask-image:linear-gradient(115deg,transparent 7%,rgb(0 0 0 / .14) 20%,rgb(0 0 0 / .55) 40%,#000 64%),linear-gradient(90deg,transparent,#000 27%);mask-composite:intersect}
+    .rank-portrait.is-private{background:#080e18;isolation:isolate;mask-image:linear-gradient(115deg,transparent 7%,rgb(0 0 0 / .3) 28%,#000 59%),linear-gradient(90deg,transparent,#000 26%);mask-composite:intersect}
     .rank-portrait.is-private::before{content:"";position:absolute;z-index:-1;inset:-14px;background:radial-gradient(ellipse at 64% 32%,#41506a 0 12%,transparent 36%),radial-gradient(ellipse at 58% 85%,#3c4963 0 21%,transparent 49%),#0b111d;filter:blur(11px) brightness(.64)}
     .rank-private-label{font-size:11px;font-weight:800;letter-spacing:.045em;color:#e4ebf5;border:1px solid #627189;background:#0b1320;padding:3px 7px;border-radius:999px;white-space:nowrap;margin-inline-start:22%}
     @media(max-width:550px){.rank-card[data-portrait="private"],.rank-card.has-portrait{padding-inline-end:36%}.rank-portrait:not([hidden]){inset-inline-start:53%}.rank-private-label{font-size:10px;padding:2px 4px;letter-spacing:0}}
