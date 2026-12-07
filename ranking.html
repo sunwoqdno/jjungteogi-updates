@@ -10,7 +10,7 @@
   <title>랭킹 | 쭝터기</title>
   <link rel="icon" type="image/svg+xml" href="jjungteogi-j.svg">
   <link rel="stylesheet" href="ranking.css">
-  <script src="ranking-podium.js" defer></script>
+  <script src="ranking-medals.js" defer></script>
   <style>
     .ranking-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px;border-bottom:1px solid var(--stroke)}
     .ranking-groups button{min-height:44px;font:inherit;font-size:15px;font-weight:800;border:1px solid var(--stroke);border-radius:10px;background:none;color:var(--muted);cursor:pointer}
@@ -27,6 +27,8 @@
     .rank-medal svg{width:18px;height:18px;flex:none}
     .rank-name{font-size:clamp(16px,2.3vw,23px);line-height:1.16;overflow-wrap:anywhere}
     .rank-server{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+    .rank-job{color:#b5c6de;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+    .rank-table-job{display:block;margin-top:3px}
     .rank-total{color:var(--metal);font-weight:800;font-size:clamp(21px,3vw,32px);font-variant-numeric:tabular-nums;line-height:1.05;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;margin-top:auto;overflow-wrap:anywhere}
     .rank-unit{font-size:11px;color:var(--muted)}
     @media(max-width:550px){.rank-podium{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rank-card{min-height:112px;padding:10px;gap:5px}.rank-card[data-rank="1"]{grid-column:1/-1;min-height:108px}.rank-card[data-rank="1"] .rank-name{font-size:20px}}
