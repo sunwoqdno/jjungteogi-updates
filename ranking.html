@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080d18">
   <meta name="description" content="쭝터기 참여자 랭킹">
-  <meta name="ranking-endpoint" content="">
+  <meta name="ranking-endpoint" content="https://tqhrhrkkucdnrvotmdea.supabase.co/functions/v1/jjung-rank-beta">
   <title>랭킹 | 쭝터기</title>
   <link rel="icon" type="image/svg+xml" href="jjungteogi-j.svg">
   <link rel="stylesheet" href="ranking.css">
@@ -30,7 +30,7 @@
   <div class="hero">
     <div class="eyebrow">AION2 · JJUNGTEOGI</div>
     <h1>쭝터기 참여자 <span>랭킹</span></h1>
-    <p>어비스 PvP 처치·어시스트 상위 50위. 아이온2 공식 순위가 아닙니다.</p>
+    <p>쭝터기에서 집계한 어비스 PvP 처치·어시스트 상위 50위입니다. 한국 시간 매시 정각에 갱신되며, 아이온2 공식 순위가 아닙니다.</p>
   </div>
   <div class="ranking-panel">
     <div class="ranking-groups" role="group" aria-label="랭킹 종류">
@@ -49,8 +49,8 @@
       
     </div>
     <section id="ranking" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
-      <div class="info"><h2 id="period-label">오늘 처치</h2><span class="cap">TOP 50</span></div>
-      <p id="state" role="status">공개 랭킹 집계 준비 중이에요.</p>
+      <div class="info"><h2 id="period-label">오늘 처치</h2><span class="cap">베타 · TOP 50</span></div>
+      <p id="state" role="status">랭킹을 불러오는 중이에요.</p>
       <table id="board" aria-label="상위 50위 순위" hidden>
         <thead><tr><th scope="col">순위</th><th scope="col">캐릭터</th><th scope="col">서버</th><th id="score-label" scope="col">점수</th></tr></thead>
         <tbody id="rows"></tbody>
