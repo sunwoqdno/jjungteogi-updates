@@ -5,6 +5,7 @@
   const table = document.getElementById('board');
   const podium = document.getElementById('podium');
   let podiumKey = '';
+  let portraitCards = new Map();
   const tbody = document.getElementById('rows');
   const label = document.getElementById('period-label');
   const scoreLabel = document.getElementById('score-label');
@@ -29,6 +30,7 @@
     podium.hidden = true;
     podium.replaceChildren();
     podiumKey = '';
+    portraitCards.clear();
     tbody.replaceChildren();
     state.hidden = false;
     state.textContent = message;
@@ -49,11 +51,23 @@
     const signature = JSON.stringify([unit, top.map(row => [row.rank,row.display_name,row.server,row.score])]);
     if (signature === podiumKey) return;
     podiumKey = signature;
+    portraitCards = new Map();
     const svgNS = 'http://www.w3.org/2000/svg';
     const cards = top.map(row => {
       const card = node('li','rank-card','');
       card.value = row.rank;
       card.dataset.rank = String(row.rank);
+      const masked = row.display_name.includes('*');
+      const portrait = node('div',masked ? 'rank-portrait is-private' : 'rank-portrait','');
+      portrait.hidden = !masked;
+      if (masked) {
+        card.dataset.portrait = 'private';
+        portrait.append(node('span','rank-private-label','비공개'));
+      } else {
+        portrait.setAttribute('aria-hidden','true');
+        portraitCards.set(row.rank,{card,portrait,name:row.display_name,server:row.server});
+      }
+      card.append(portrait);
       const medal = node('span','rank-medal',row.rank + '위');
       const icon = document.createElementNS(svgNS,'svg');
       const path = document.createElementNS(svgNS,'path');
@@ -105,6 +119,33 @@
     state.hidden = true;
     table.hidden = false;
   }
+  function applyPortraits(rows, cards) {
+    for (const [rank, target] of cards) {
+      const image = rows.find(row => row && row.rank === rank && row.display_name === target.name &&
+        row.server === target.server && typeof row.url === 'string' &&
+        /^https:\/\/profileimg\.plaync\.com\/game_profile_images\/aion2\/images\?gameServerKey=\d{4}&charKey=\d{1,25}$/.test(row.url));
+      if (!image) {
+        target.portrait.hidden = true;
+        target.portrait.replaceChildren();
+        target.card.classList.remove('has-portrait');
+        continue;
+      }
+      if (target.portrait.firstElementChild?.src === image.url) continue;
+      const img = node('img','','');
+      img.alt = '';
+      img.referrerPolicy = 'no-referrer';
+      img.decoding = 'async';
+      const show = visible => {
+        if (target.portrait.firstElementChild !== img) return;
+        target.portrait.hidden = !visible;
+        target.card.classList.toggle('has-portrait',visible);
+      };
+      img.addEventListener('load',() => show(true),{once:true});
+      img.addEventListener('error',() => show(false),{once:true});
+      target.portrait.replaceChildren(img);
+      img.src = image.url;
+    }
+  }
   async function refresh(showLoading = false) {
     clearTimeout(scheduled);
     request?.abort();
@@ -124,7 +165,18 @@
       if (!response.ok) throw new Error('Unavailable');
       const data = await response.json();
       if (!Array.isArray(data.rows)) throw new Error('Invalid response');
-      if (request === current) render(data.rows,period);
+      if (request !== current) return;
+      render(data.rows,period);
+      const cards = portraitCards;
+      if (cards.size) {
+        try {
+          target.searchParams.set('portraits','1');
+          const portraits = await fetch(target,{signal:current.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{Accept:'application/json'}});
+          if (!portraits.ok) return;
+          const images = await portraits.json();
+          if (request === current && portraitCards === cards && Array.isArray(images.rows)) applyPortraits(images.rows,cards);
+        } catch { /* The leaderboard remains usable even if portraits cannot be loaded. */ }
+      }
     } catch {
       if (request === current) showState('랭킹을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.');
     } finally {

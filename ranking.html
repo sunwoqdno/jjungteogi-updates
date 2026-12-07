@@ -10,7 +10,7 @@
   <title>랭킹 | 쭝터기</title>
   <link rel="icon" type="image/svg+xml" href="jjungteogi-j.svg">
   <link rel="stylesheet" href="ranking.css">
-  <script src="ranking-medals.js?v=job-column" defer></script>
+  <script src="ranking-medals.js?v=podium-portraits" defer></script>
   <style>
     .ranking-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px;border-bottom:1px solid var(--stroke)}
     .ranking-groups button{min-height:44px;font:inherit;font-size:15px;font-weight:800;border:1px solid var(--stroke);border-radius:10px;background:none;color:var(--muted);cursor:pointer}
@@ -21,6 +21,13 @@
     .rank-card{--metal:#cdddf5;--tint:#24364f;min-width:0;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:8px;min-height:134px;padding:14px;border:1px solid var(--tint);border-radius:14px;background:radial-gradient(ellipse at 0 0,var(--tint),transparent 68%),#101a2a}
     .rank-card[data-rank="1"]{--metal:#ffe0a1;--tint:#624b31;border-color:#81633e}
     .rank-card[data-rank="3"]{--metal:#efb391;--tint:#50372e}
+    .rank-card[data-portrait="private"],.rank-card.has-portrait{padding-inline-end:40%}
+    .rank-portrait:not([hidden]){display:grid;place-items:center;position:absolute;z-index:-1;inset:0 0 0 59%;overflow:hidden;pointer-events:none}
+    .rank-portrait img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 27%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+    .rank-portrait.is-private{background:#080e18;isolation:isolate;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+    .rank-portrait.is-private::before{content:"";position:absolute;z-index:-1;inset:-14px;background:radial-gradient(ellipse at 64% 32%,#41506a 0 12%,transparent 36%),radial-gradient(ellipse at 58% 85%,#3c4963 0 21%,transparent 49%),#0b111d;filter:blur(11px) brightness(.64)}
+    .rank-private-label{font-size:11px;font-weight:800;letter-spacing:.045em;color:#e4ebf5;border:1px solid #627189;background:#0b1320;padding:3px 7px;border-radius:999px;white-space:nowrap;margin-inline-start:12%}
+    @media(max-width:550px){.rank-card[data-portrait="private"],.rank-card.has-portrait{padding-inline-end:36%}.rank-portrait:not([hidden]){inset-inline-start:63%}.rank-private-label{font-size:10px;padding:2px 4px;letter-spacing:0}}
     .rank-card[data-rank="1"]::after{content:"";pointer-events:none;position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,#ffe1a1 50%,transparent);transform-origin:left;animation:rank-rim 6s ease-in-out infinite}
     @keyframes rank-rim{0%,100%{opacity:.25;transform:translateX(-24%) scaleX(.55)}45%{opacity:.9;transform:translateX(16%) scaleX(1)}}
     .rank-medal{color:var(--metal);display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
