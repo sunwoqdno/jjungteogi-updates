@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="쭝터기 참여자 랭킹">
+  <meta name="ranking-endpoint" content="">
+  <title>랭킹 | 쭝터기</title>
+  <link rel="icon" type="image/svg+xml" href="jjungteogi-j.svg">
+  <link rel="stylesheet" href="ranking.css">
+  <script src="ranking.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="container bar">
+    <a class="logo" href="index.html" aria-label="쭝터기 홈페이지"><img src="jjungteogi-j.svg" alt="" width="36" height="36"><span>쭝터기<small>AION2 · JJUNGTEOGI</small></span></a>
+    <nav aria-label="주 메뉴"><a class="nav-link" href="index.html">홈</a><a class="nav-cta" href="download.html">다운로드 ↗</a></nav>
+  </div>
+</header>
+<main class="container">
+  <div class="hero">
+    <div class="eyebrow">AION2 · JJUNGTEOGI</div>
+    <h1>쭝터기 참여자 <span>랭킹</span></h1>
+    <p>어비스 PvP와 히든큐브 상위 50위. 아이온2 공식 순위가 아닙니다.</p>
+  </div>
+  <div class="ranking-panel">
+    <div class="periods" role="tablist" aria-label="랭킹 종류">
+      <button id="tab-today" type="button" role="tab" aria-selected="true" aria-controls="ranking" data-period="today">오늘 처치</button>
+      <button id="tab-week" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="week">주간 처치</button>
+      <button id="tab-month" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="month">월간 처치</button>
+      <button id="tab-assist-today" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="assist-today">오늘 어시스트</button>
+      <button id="tab-assist-week" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="assist-week">주간 어시스트</button>
+      <button id="tab-assist-month" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="assist-month">월간 어시스트</button>
+      
+    </div>
+    <section id="ranking" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
+      <div class="info"><h2 id="period-label">오늘 처치</h2><span class="cap">TOP 50</span></div>
+      <p id="state" role="status">공개 랭킹 집계 준비 중이에요.</p>
+      <table id="board" aria-label="상위 50위 순위" hidden>
+        <thead><tr><th scope="col">순위</th><th scope="col">캐릭터</th><th scope="col">서버</th><th id="score-label" scope="col">점수</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </div>
+  <p class="privacy">랭킹 참여자만 표시합니다. 닉네임 공개에 동의하지 않은 참여자는 마지막 한 글자가 *로 표시됩니다.</p>
+</main>
+</body>
+</html>
