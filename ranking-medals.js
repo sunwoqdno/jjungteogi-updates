@@ -93,7 +93,8 @@
       && Number.isSafeInteger(row.score) && row.score > 0 && Number.isSafeInteger(row.kills) && row.kills>=0 && Number.isSafeInteger(row.assists) && row.assists>=0 && cleanString(row.display_name, 80) && cleanString(row.server, 40))
       .sort((a,b) => a.rank-b.rank).filter(row => !ranks.has(row.rank) && ranks.add(row.rank)).slice(0,50);
     if (!limited.length) {
-      showState('표시할 랭킹이 아직 없어요.');
+      showState('아직 집계된 RP가 없습니다. 획득 RP는 매시 정각에 반영됩니다.');
+      table.hidden = false;
       return;
     }
     const unit = 'RP';
