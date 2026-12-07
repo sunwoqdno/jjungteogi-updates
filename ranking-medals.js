@@ -46,7 +46,7 @@
   }
   const rankJob = row => cleanString(row.job,24) && !/[\p{C}]/u.test(row.job) ? row.job : '';
   function renderPodium(top, unit) {
-    const signature = JSON.stringify([unit, top.map(row => [row.rank,row.display_name,row.server,row.score,rankJob(row)])]);
+    const signature = JSON.stringify([unit, top.map(row => [row.rank,row.display_name,row.server,row.score])]);
     if (signature === podiumKey) return;
     podiumKey = signature;
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -70,8 +70,6 @@
       const points = node('span','rank-total',formatter.format(row.score));
       points.append(node('span','rank-unit',unit));
       card.append(medal,node('strong','rank-name',row.display_name));
-      const job = rankJob(row);
-      if (job) card.append(node('span','rank-job',job));
       card.append(node('span','rank-server',row.server),points);
       return card;
     });
@@ -90,24 +88,22 @@
     const unit = period === 'cube' ? '개봉 수' : period.startsWith('assist-') ? '어시스트' : '처치';
     renderPodium(limited.filter(row => row.rank <= 3), unit);
     const fragment = document.createDocumentFragment();
-    let remaining = 0;
     for (const row of limited) {
-      if (row.rank <= 3) continue;
-      remaining++;
       const tr = document.createElement('tr');
-      for (const value of [row.rank, row.display_name, row.server, formatter.format(row.score)]) {
-        const cell = document.createElement('td');
-        cell.textContent = value;
-        tr.append(cell);
-      }
       const job = rankJob(row);
-      if (job) tr.children[1].append(node('span','rank-job rank-table-job',job));
+      tr.append(
+        node('td','',row.rank),
+        node('td','',row.display_name),
+        node('td',job ? 'rank-table-job' : 'rank-table-job is-unknown',job || '–'),
+        node('td','',row.server),
+        node('td','',formatter.format(row.score))
+      );
       fragment.append(tr);
     }
     scoreLabel.textContent = unit;
     tbody.replaceChildren(fragment);
     state.hidden = true;
-    table.hidden = !remaining;
+    table.hidden = false;
   }
   async function refresh(showLoading = false) {
     clearTimeout(scheduled);
