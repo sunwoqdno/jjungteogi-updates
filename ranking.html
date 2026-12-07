@@ -10,7 +10,14 @@
   <title>랭킹 | 쭝터기</title>
   <link rel="icon" type="image/svg+xml" href="jjungteogi-j.svg">
   <link rel="stylesheet" href="ranking.css">
-  <script src="ranking.js" defer></script>
+  <script src="ranking-groups.js" defer></script>
+  <style>
+    .ranking-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border-bottom:1px solid var(--stroke)}
+    .ranking-groups button{min-height:48px;font:inherit;font-size:18px;font-weight:800;border:1px solid var(--stroke);border-radius:10px;background:none;color:var(--muted);cursor:pointer}
+    .ranking-groups button:hover,.ranking-groups button[aria-pressed=true]{border-color:#376268;color:var(--mint);background:#142a34}
+    .ranking-panel .periods{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:550px){.ranking-groups{gap:4px;padding:8px}}
+  </style>
 </head>
 <body>
 <header class="top">
@@ -23,13 +30,19 @@
   <div class="hero">
     <div class="eyebrow">AION2 · JJUNGTEOGI</div>
     <h1>쭝터기 참여자 <span>랭킹</span></h1>
-    <p>어비스 PvP와 히든큐브 상위 50위. 아이온2 공식 순위가 아닙니다.</p>
+    <p>어비스 PvP 처치·어시스트 상위 50위. 아이온2 공식 순위가 아닙니다.</p>
   </div>
   <div class="ranking-panel">
-    <div class="periods" role="tablist" aria-label="랭킹 종류">
+    <div class="ranking-groups" role="group" aria-label="랭킹 종류">
+      <button type="button" data-rank-group="kill" aria-controls="kill-periods" aria-pressed="true">처치</button>
+      <button type="button" data-rank-group="assist" aria-controls="assist-periods" aria-pressed="false">어시스트</button>
+    </div>
+    <div class="periods" id="kill-periods" role="tablist" aria-label="처치 기간">
       <button id="tab-today" type="button" role="tab" aria-selected="true" aria-controls="ranking" data-period="today">오늘 처치</button>
       <button id="tab-week" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="week">주간 처치</button>
       <button id="tab-month" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="month">월간 처치</button>
+    </div>
+    <div class="periods" id="assist-periods" role="tablist" aria-label="어시스트 기간" hidden>
       <button id="tab-assist-today" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="assist-today">오늘 어시스트</button>
       <button id="tab-assist-week" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="assist-week">주간 어시스트</button>
       <button id="tab-assist-month" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="ranking" data-period="assist-month">월간 어시스트</button>
