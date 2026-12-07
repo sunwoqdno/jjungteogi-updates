@@ -8,7 +8,6 @@
   let portraitCards = new Map();
   const tbody = document.getElementById('rows');
   const label = document.getElementById('period-label');
-  const scoreLabel = document.getElementById('score-label');
   const state = document.getElementById('state');
   let endpoint;
   const configured = document.querySelector('meta[name=ranking-endpoint]').content.trim();
@@ -19,8 +18,6 @@
     } catch {}
   }
   let active = tabs[0];
-  const groups = [...document.querySelectorAll('[data-rank-group]')];
-  const remembered = new Map();
   let request;
   let scheduled = 0;
   const formatter = new Intl.NumberFormat('ko-KR');
@@ -90,16 +87,16 @@
     podium.replaceChildren(...cards);
     podium.hidden = !cards.length;
   }
-  function render(rows, period) {
+  function render(rows) {
     const ranks = new Set();
     const limited = rows.filter(row => row && Number.isSafeInteger(row.rank) && row.rank >= 1 && row.rank <= 50
-      && Number.isSafeInteger(row.score) && row.score >= 0 && cleanString(row.display_name, 80) && cleanString(row.server, 40))
+      && Number.isSafeInteger(row.score) && row.score > 0 && Number.isSafeInteger(row.kills) && row.kills>=0 && Number.isSafeInteger(row.assists) && row.assists>=0 && cleanString(row.display_name, 80) && cleanString(row.server, 40))
       .sort((a,b) => a.rank-b.rank).filter(row => !ranks.has(row.rank) && ranks.add(row.rank)).slice(0,50);
     if (!limited.length) {
       showState('표시할 랭킹이 아직 없어요.');
       return;
     }
-    const unit = period === 'cube' ? '개봉 수' : period.startsWith('assist-') ? '어시스트' : '처치';
+    const unit = 'RP';
     renderPodium(limited.filter(row => row.rank <= 3), unit);
     const fragment = document.createDocumentFragment();
     for (const row of limited) {
@@ -110,11 +107,12 @@
         node('td','',row.display_name),
         node('td',job ? 'rank-table-job' : 'rank-table-job is-unknown',job || '–'),
         node('td','',row.server),
-        node('td','',formatter.format(row.score))
+        node('td','',formatter.format(row.score)),
+        node('td','',formatter.format(row.kills)),
+        node('td','',formatter.format(row.assists))
       );
       fragment.append(tr);
     }
-    scoreLabel.textContent = unit;
     tbody.replaceChildren(fragment);
     state.hidden = true;
     table.hidden = false;
@@ -166,7 +164,7 @@
       const data = await response.json();
       if (!Array.isArray(data.rows)) throw new Error('Invalid response');
       if (request !== current) return;
-      render(data.rows,period);
+      render(data.rows);
       const cards = portraitCards;
       if (cards.size) {
         try {
@@ -195,16 +193,6 @@
     panel.setAttribute('aria-labelledby', tab.id);
     refresh(true);
   }
-  groups.forEach(group => group.addEventListener('click', () => {
-    if (group.getAttribute('aria-pressed') === 'true') return;
-    remembered.set(active.closest('[role=tablist]').id, active);
-    const id = group.getAttribute('aria-controls');
-    groups.forEach(button => {
-      button.setAttribute('aria-pressed', String(button === group));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== group;
-    });
-    select(remembered.get(id) || document.getElementById(id).querySelector('[role=tab]'));
-  }));
   tabs.forEach(tab => {
     tab.addEventListener('click', () => select(tab));
     tab.addEventListener('keydown', event => {
