@@ -10,13 +10,27 @@
   <title>랭킹 | 쭝터기</title>
   <link rel="icon" type="image/svg+xml" href="jjungteogi-j.svg">
   <link rel="stylesheet" href="ranking.css">
-  <script src="ranking-groups.js" defer></script>
+  <script src="ranking-podium.js" defer></script>
   <style>
-    .ranking-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border-bottom:1px solid var(--stroke)}
-    .ranking-groups button{min-height:48px;font:inherit;font-size:18px;font-weight:800;border:1px solid var(--stroke);border-radius:10px;background:none;color:var(--muted);cursor:pointer}
+    .ranking-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px;border-bottom:1px solid var(--stroke)}
+    .ranking-groups button{min-height:44px;font:inherit;font-size:15px;font-weight:800;border:1px solid var(--stroke);border-radius:10px;background:none;color:var(--muted);cursor:pointer}
     .ranking-groups button:hover,.ranking-groups button[aria-pressed=true]{border-color:#376268;color:var(--mint);background:#142a34}
-    .ranking-panel .periods{grid-template-columns:repeat(3,minmax(0,1fr))}
-    @media(max-width:550px){.ranking-groups{gap:4px;padding:8px}}
+    .ranking-panel .periods{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px 7px}
+    .ranking-panel .periods button{font-size:13px}
+    .rank-podium{list-style:none;padding:0;margin:4px 0 18px;display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:10px}
+    .rank-card{--metal:#cdddf5;--tint:#24364f;min-width:0;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:8px;min-height:134px;padding:14px;border:1px solid var(--tint);border-radius:14px;background:radial-gradient(ellipse at 0 0,var(--tint),transparent 68%),#101a2a}
+    .rank-card[data-rank="1"]{--metal:#ffe0a1;--tint:#624b31;border-color:#81633e}
+    .rank-card[data-rank="3"]{--metal:#efb391;--tint:#50372e}
+    .rank-card[data-rank="1"]::after{content:"";pointer-events:none;position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,#ffe1a1 50%,transparent);transform-origin:left;animation:rank-rim 6s ease-in-out infinite}
+    @keyframes rank-rim{0%,100%{opacity:.25;transform:translateX(-24%) scaleX(.55)}45%{opacity:.9;transform:translateX(16%) scaleX(1)}}
+    .rank-medal{color:var(--metal);display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+    .rank-medal svg{width:18px;height:18px;flex:none}
+    .rank-name{font-size:clamp(16px,2.3vw,23px);line-height:1.16;overflow-wrap:anywhere}
+    .rank-server{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+    .rank-total{color:var(--metal);font-weight:800;font-size:clamp(21px,3vw,32px);font-variant-numeric:tabular-nums;line-height:1.05;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;margin-top:auto;overflow-wrap:anywhere}
+    .rank-unit{font-size:11px;color:var(--muted)}
+    @media(max-width:550px){.rank-podium{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rank-card{min-height:112px;padding:10px;gap:5px}.rank-card[data-rank="1"]{grid-column:1/-1;min-height:108px}.rank-card[data-rank="1"] .rank-name{font-size:20px}}
+    @media(prefers-reduced-motion:reduce){.rank-card[data-rank="1"]::after{animation:none;opacity:.6}}
   </style>
 </head>
 <body>
@@ -51,7 +65,8 @@
     <section id="ranking" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
       <div class="info"><h2 id="period-label">오늘 처치</h2><span class="cap">베타 · TOP 50</span></div>
       <p id="state" role="status">랭킹을 불러오는 중이에요.</p>
-      <table id="board" aria-label="상위 50위 순위" hidden>
+      <ol id="podium" class="rank-podium" aria-label="상위 3위" hidden></ol>
+      <table id="board" aria-label="4위부터 50위까지 순위" hidden>
         <thead><tr><th scope="col">순위</th><th scope="col">캐릭터</th><th scope="col">서버</th><th id="score-label" scope="col">점수</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
