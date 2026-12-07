@@ -1,0 +1,171 @@
+(() => {
+  'use strict';
+  const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+  const panel = document.getElementById('ranking');
+  const table = document.getElementById('board');
+  const podium = document.getElementById('podium');
+  let podiumKey = '';
+  const tbody = document.getElementById('rows');
+  const label = document.getElementById('period-label');
+  const scoreLabel = document.getElementById('score-label');
+  const state = document.getElementById('state');
+  let endpoint;
+  const configured = document.querySelector('meta[name=ranking-endpoint]').content.trim();
+  if (configured) {
+    try {
+      const target = new URL(configured, location.href);
+      if (!target.username && !target.password && (target.protocol === 'https:' || target.origin === location.origin && target.protocol === 'http:')) endpoint = target;
+    } catch {}
+  }
+  let active = tabs[0];
+  const groups = [...document.querySelectorAll('[data-rank-group]')];
+  const remembered = new Map();
+  let request;
+  let scheduled = 0;
+  const formatter = new Intl.NumberFormat('ko-KR');
+  const cleanString = (v, max) => typeof v === 'string' && v === v.trim() && v.length > 0 && v.length <= max && !/[\u0000-\u001F\u007F]/u.test(v);
+  function showState(message) {
+    table.hidden = true;
+    podium.hidden = true;
+    podium.replaceChildren();
+    podiumKey = '';
+    tbody.replaceChildren();
+    state.hidden = false;
+    state.textContent = message;
+  }
+  const emblems = {
+    1: 'M3 7l4.5 4.5L12 4l4.5 7.5L21 7l-2 12H5L3 7z',
+    2: 'M12 2l3 4 5 .5-2 5 .5 5-5 1-3.5 4-2-4.5-4.5-2L5 10l1-5 5 .5L12 2z',
+    3: 'M12 3l8 4v5c0 4-4 7-8 9-4-2-8-5-8-9V7l8-4z'
+  };
+  function node(tag, cls, content) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = content;
+    return el;
+  }
+  function renderPodium(top, unit) {
+    const signature = JSON.stringify([unit, top.map(({rank,display_name,server,score}) => [rank,display_name,server,score])]);
+    if (signature === podiumKey) return;
+    podiumKey = signature;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const cards = top.map(row => {
+      const card = node('li','rank-card','');
+      card.value = row.rank;
+      card.dataset.rank = String(row.rank);
+      const medal = node('span','rank-medal',row.rank + '위');
+      const icon = document.createElementNS(svgNS,'svg');
+      const path = document.createElementNS(svgNS,'path');
+      icon.setAttribute('viewBox','0 0 24 24');
+      icon.setAttribute('aria-hidden','true');
+      icon.setAttribute('focusable','false');
+      path.setAttribute('d',emblems[row.rank]);
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke','currentColor');
+      path.setAttribute('stroke-width','1.5');
+      path.setAttribute('stroke-linejoin','round');
+      icon.append(path);
+      medal.prepend(icon);
+      const points = node('span','rank-total',formatter.format(row.score));
+      points.append(node('span','rank-unit',unit));
+      card.append(medal,node('strong','rank-name',row.display_name),node('span','rank-server',row.server),points);
+      return card;
+    });
+    podium.replaceChildren(...cards);
+    podium.hidden = !cards.length;
+  }
+  function render(rows, period) {
+    const ranks = new Set();
+    const limited = rows.filter(row => row && Number.isSafeInteger(row.rank) && row.rank >= 1 && row.rank <= 50
+      && Number.isSafeInteger(row.score) && row.score >= 0 && cleanString(row.display_name, 80) && cleanString(row.server, 40))
+      .sort((a,b) => a.rank-b.rank).filter(row => !ranks.has(row.rank) && ranks.add(row.rank)).slice(0,50);
+    if (!limited.length) {
+      showState('표시할 랭킹이 아직 없어요.');
+      return;
+    }
+    const unit = period === 'cube' ? '개봉 수' : period.startsWith('assist-') ? '어시스트' : '처치';
+    renderPodium(limited.filter(row => row.rank <= 3), unit);
+    const fragment = document.createDocumentFragment();
+    let remaining = 0;
+    for (const row of limited) {
+      if (row.rank <= 3) continue;
+      remaining++;
+      const tr = document.createElement('tr');
+      for (const value of [row.rank, row.display_name, row.server, formatter.format(row.score)]) {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        tr.append(cell);
+      }
+      fragment.append(tr);
+    }
+    scoreLabel.textContent = unit;
+    tbody.replaceChildren(fragment);
+    state.hidden = true;
+    table.hidden = !remaining;
+  }
+  async function refresh(showLoading = false) {
+    clearTimeout(scheduled);
+    request?.abort();
+    if (!endpoint) {
+      showState('공개 랭킹 집계 준비 중이에요.');
+      return;
+    }
+    const current = new AbortController();
+    request = current;
+    const period = active.dataset.period;
+    const target = new URL(endpoint);
+    target.searchParams.set('period', period);
+    if (showLoading) showState('랭킹을 불러오는 중이에요.');
+    const timeout = setTimeout(() => current.abort(), 10000);
+    try {
+      const response = await fetch(target,{signal:current.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{Accept:'application/json'}});
+      if (!response.ok) throw new Error('Unavailable');
+      const data = await response.json();
+      if (!Array.isArray(data.rows)) throw new Error('Invalid response');
+      if (request === current) render(data.rows,period);
+    } catch {
+      if (request === current) showState('랭킹을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.');
+    } finally {
+      clearTimeout(timeout);
+      if (request === current && !document.hidden) scheduled = setTimeout(refresh,30000);
+    }
+  }
+  function select(tab) {
+    if (tab === active) return;
+    active = tab;
+    tabs.forEach(t => {
+      t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      t.tabIndex = t === tab ? 0 : -1;
+    });
+    label.textContent = tab.textContent;
+    panel.setAttribute('aria-labelledby', tab.id);
+    refresh(true);
+  }
+  groups.forEach(group => group.addEventListener('click', () => {
+    if (group.getAttribute('aria-pressed') === 'true') return;
+    remembered.set(active.closest('[role=tablist]').id, active);
+    const id = group.getAttribute('aria-controls');
+    groups.forEach(button => {
+      button.setAttribute('aria-pressed', String(button === group));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== group;
+    });
+    select(remembered.get(id) || document.getElementById(id).querySelector('[role=tab]'));
+  }));
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      const peers = [...tab.closest('[role=tablist]').querySelectorAll('[role=tab]')];
+      const i = peers.indexOf(tab);
+      const next = {ArrowRight:(i+1)%peers.length,ArrowLeft:(i+peers.length-1)%peers.length,Home:0,End:peers.length-1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(peers[next]);
+      peers[next].focus();
+    });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(scheduled);
+    else if (endpoint) refresh();
+  });
+  refresh(true);
+})();
