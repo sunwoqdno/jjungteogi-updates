@@ -17,19 +17,27 @@
     .ranking-groups button:hover,.ranking-groups button[aria-pressed=true]{border-color:#376268;color:var(--mint);background:#142a34}
     .ranking-panel .periods{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px 7px}
     .ranking-panel .periods button{font-size:13px}
+    @property --rank-rim-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
     .rank-podium{list-style:none;padding:0;margin:4px 0 18px;display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:10px}
     .rank-card{--metal:#cdddf5;--tint:#24364f;min-width:0;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:8px;min-height:134px;padding:14px;border:1px solid var(--tint);border-radius:14px;background:radial-gradient(ellipse at 0 0,var(--tint),transparent 68%),#101a2a}
     .rank-card[data-rank="1"]{--metal:#ffe0a1;--tint:#624b31;border-color:#81633e}
     .rank-card[data-rank="3"]{--metal:#efb391;--tint:#50372e}
     .rank-card[data-portrait="private"],.rank-card.has-portrait{padding-inline-end:40%}
-    .rank-portrait:not([hidden]){display:grid;place-items:center;position:absolute;z-index:-1;inset:0 0 0 59%;overflow:hidden;pointer-events:none}
-    .rank-portrait img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 27%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
-    .rank-portrait.is-private{background:#080e18;isolation:isolate;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+    .rank-portrait:not([hidden]){display:grid;place-items:center;position:absolute;z-index:-1;inset:0 0 0 48%;overflow:hidden;pointer-events:none}
+    .rank-portrait img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 27%;mask-image:linear-gradient(115deg,transparent 7%,rgb(0 0 0 / .14) 20%,rgb(0 0 0 / .55) 40%,#000 64%)}
+    .rank-portrait.is-private{background:#080e18;isolation:isolate;mask-image:linear-gradient(115deg,transparent 7%,rgb(0 0 0 / .3) 28%,#000 59%)}
     .rank-portrait.is-private::before{content:"";position:absolute;z-index:-1;inset:-14px;background:radial-gradient(ellipse at 64% 32%,#41506a 0 12%,transparent 36%),radial-gradient(ellipse at 58% 85%,#3c4963 0 21%,transparent 49%),#0b111d;filter:blur(11px) brightness(.64)}
-    .rank-private-label{font-size:11px;font-weight:800;letter-spacing:.045em;color:#e4ebf5;border:1px solid #627189;background:#0b1320;padding:3px 7px;border-radius:999px;white-space:nowrap;margin-inline-start:12%}
-    @media(max-width:550px){.rank-card[data-portrait="private"],.rank-card.has-portrait{padding-inline-end:36%}.rank-portrait:not([hidden]){inset-inline-start:63%}.rank-private-label{font-size:10px;padding:2px 4px;letter-spacing:0}}
-    .rank-card[data-rank="1"]::after{content:"";pointer-events:none;position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,#ffe1a1 50%,transparent);transform-origin:left;animation:rank-rim 6s ease-in-out infinite}
-    @keyframes rank-rim{0%,100%{opacity:.25;transform:translateX(-24%) scaleX(.55)}45%{opacity:.9;transform:translateX(16%) scaleX(1)}}
+    .rank-private-label{font-size:11px;font-weight:800;letter-spacing:.045em;color:#e4ebf5;border:1px solid #627189;background:#0b1320;padding:3px 7px;border-radius:999px;white-space:nowrap;margin-inline-start:22%}
+    @media(max-width:550px){.rank-card[data-portrait="private"],.rank-card.has-portrait{padding-inline-end:36%}.rank-portrait:not([hidden]){inset-inline-start:53%}.rank-private-label{font-size:10px;padding:2px 4px;letter-spacing:0}}
+    @supports (mask-composite:exclude){
+      .rank-card::after{content:"";position:absolute;pointer-events:none;z-index:1;inset:0;border-radius:inherit;padding:1px;opacity:.67;
+        background:conic-gradient(from var(--rank-rim-angle),transparent 0deg 298deg,color-mix(in srgb,var(--metal) 28%,transparent) 326deg,var(--metal) 345deg,transparent 360deg);
+        mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:rank-rim-orbit 9s linear infinite}
+      .rank-card[data-rank="1"]::after{opacity:.88}
+      .rank-card[data-rank="2"]::after{animation-delay:-3s}
+      .rank-card[data-rank="3"]::after{animation-delay:-6s}
+    }
+    @keyframes rank-rim-orbit{to{--rank-rim-angle:360deg}}
     .rank-medal{color:var(--metal);display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
     .rank-medal svg{width:18px;height:18px;flex:none}
     .rank-name{font-size:clamp(16px,2.3vw,23px);line-height:1.16;overflow-wrap:anywhere}
@@ -45,7 +53,7 @@
     .rank-total{color:var(--metal);font-weight:800;font-size:clamp(21px,3vw,32px);font-variant-numeric:tabular-nums;line-height:1.05;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;margin-top:auto;overflow-wrap:anywhere}
     .rank-unit{font-size:11px;color:var(--muted)}
     @media(max-width:550px){.rank-podium{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rank-card{min-height:112px;padding:10px;gap:5px}.rank-card[data-rank="1"]{grid-column:1/-1;min-height:108px}.rank-card[data-rank="1"] .rank-name{font-size:20px}}
-    @media(prefers-reduced-motion:reduce){.rank-card[data-rank="1"]::after{animation:none;opacity:.6}}
+    @media(prefers-reduced-motion:reduce){.rank-card::after{display:none}}
   </style>
 </head>
 <body>
