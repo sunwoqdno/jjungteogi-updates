@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "features": {
+    "achievements": true
+  },
+  "medalGoals": {
+    "days": [
+      3,
+      10,
+      30
+    ],
+    "kill": [
+      5,
+      30,
+      100
+    ],
+    "assist": [
+      5,
+      30,
+      100
+    ],
+    "total": [
+      10,
+      50,
+      200
+    ],
+    "mixed": [
+      3,
+      10,
+      25
+    ],
+    "burst": [
+      3,
+      5,
+      8
+    ],
+    "life": [
+      5,
+      10,
+      20
+    ],
+    "revenge": [
+      1,
+      5,
+      20
+    ]
+  },
+  "gear": {
+    "minimumEvidence": 5,
+    "dominantBps": 6500,
+    "mixedBps": 2500
+  }
+}
