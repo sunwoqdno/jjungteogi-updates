@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "features": {
     "achievements": true
   },
@@ -49,6 +49,163 @@
   "gear": {
     "minimumEvidence": 5,
     "dominantBps": 6500,
-    "mixedBps": 2500
+    "mixedBps": 2500,
+    "classification": {
+      "families": {
+        "진친위": [
+          "진친위"
+        ],
+        "친위": [
+          "친위"
+        ],
+        "군단": [
+          "군단"
+        ],
+        "천부": [
+          "천부"
+        ],
+        "백부": [
+          "백부"
+        ],
+        "첨부": [
+          "첨부"
+        ],
+        "혈투": [
+          "혈투"
+        ],
+        "창룡왕": [
+          "창룡왕"
+        ],
+        "멸룡왕": [
+          "멸룡왕"
+        ],
+        "용암 심장": [
+          "용암심장"
+        ],
+        "침식된 잔영": [
+          "침식된잔영"
+        ],
+        "델트라스": [
+          "델트라스"
+        ]
+      },
+      "summaryFamilies": [
+        "진친위",
+        "친위",
+        "군단",
+        "천부",
+        "백부",
+        "첨부",
+        "혈투",
+        "창룡왕",
+        "멸룡왕"
+      ],
+      "detailFamilies": [
+        "진친위",
+        "친위",
+        "군단",
+        "천부",
+        "백부",
+        "혈투",
+        "창룡왕",
+        "멸룡왕",
+        "용암 심장",
+        "침식된 잔영",
+        "델트라스"
+      ],
+      "pvpFamilies": [
+        "진친위",
+        "친위",
+        "군단",
+        "천부",
+        "백부",
+        "혈투"
+      ],
+      "guardVariant": {
+        "prefixes": [
+          "진",
+          "眞"
+        ],
+        "qualifiers": [
+          "가디언",
+          "아칸",
+          "정예"
+        ],
+        "suffix": "친위"
+      },
+      "weaponSlots": [
+        "MainHand",
+        "Weapon",
+        "TwoHand"
+      ],
+      "guardSlots": [
+        "SubHand",
+        "OffHand",
+        "SubWeapon"
+      ],
+      "guardNames": [
+        "가더"
+      ],
+      "pvpMarkers": [
+        "PVP"
+      ],
+      "pveMarkers": [
+        "PVE"
+      ],
+      "stats": {
+        "명중": {
+          "names": [
+            "명중",
+            "추가명중",
+            "명중증가"
+          ],
+          "ids": [
+            "accuracy",
+            "weaponaccuracy"
+          ]
+        },
+        "회피": {
+          "names": [
+            "회피",
+            "추가회피",
+            "회피증가"
+          ],
+          "ids": [
+            "evasion"
+          ]
+        },
+        "막기": {
+          "names": [
+            "막기",
+            "추가막기",
+            "막기증가"
+          ],
+          "ids": [
+            "block"
+          ]
+        },
+        "치저": {
+          "names": [
+            "치명타저항",
+            "PVP치명타저항"
+          ],
+          "ids": []
+        },
+        "피피증": {
+          "names": [
+            "PVP피해증폭"
+          ],
+          "ids": [
+            "pvpamplifydamage"
+          ]
+        }
+      },
+      "stoneNames": {
+        "PVP명중": "명중",
+        "PVP회피": "회피",
+        "PVP막기": "막기",
+        "PVP치명타": "치명"
+      }
+    }
   }
 }
