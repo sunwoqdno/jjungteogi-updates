@@ -180,7 +180,7 @@
     if (document.hidden) return;
     const remaining = retryDelay();
     if (remaining) {
-      if (showLoading || table.hidden) showState('랭킹을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.');
+      if (showLoading || table.hidden) showState('쭝터기에 많은 트래픽이 몰려 일시적으로 일시중지 했습니다. 확인해서 랭킹시스템이 될 수 있도록 조치하겠습니다.');
       planRefresh(remaining);
       return;
     }
@@ -216,7 +216,7 @@
     } catch {
       if (request === current) {
         pauseRetries(response);
-        showState('랭킹을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.');
+        showState('쭝터기에 많은 트래픽이 몰려 일시적으로 일시중지 했습니다. 확인해서 랭킹시스템이 될 수 있도록 조치하겠습니다.');
       }
     } finally {
       clearTimeout(timeout);
