@@ -20,6 +20,31 @@
   let active = tabs[0];
   let request;
   let scheduled = 0;
+  let inFlightPeriod;
+  let failures = 0;
+  let notBefore = 0;
+  const retryKey = 'jjung-ranking-retry-until-v1';
+  const retryMax = 300000;
+  function sharedRetryUntil() {
+    try {
+      const value = Number(localStorage.getItem(retryKey));
+      return Number.isFinite(value) && value <= Date.now() + retryMax ? value : 0;
+    } catch { return 0; }
+  }
+  function retryDelay() { return Math.max(0, notBefore - Date.now(), sharedRetryUntil() - Date.now()); }
+  function pauseRetries(response) {
+    failures = Math.min(failures + 1, 4);
+    let hinted = 0;
+    const value = response?.headers?.get('Retry-After');
+    if (value && /^\d+$/.test(value)) hinted = Number(value) * 1000;
+    else if (value) hinted = Date.parse(value) - Date.now();
+    const delay = Math.min(retryMax, Math.max(60000 * (2 ** (failures - 1)), Number.isFinite(hinted) ? hinted : 0) + Math.floor(Math.random() * 8000));
+    notBefore = Date.now() + delay;
+    try { localStorage.setItem(retryKey, String(Math.max(notBefore, sharedRetryUntil()))); } catch {}
+  }
+  function planRefresh(delay) {
+    if (!document.hidden) scheduled = setTimeout(() => refresh(), delay);
+  }
   const formatter = new Intl.NumberFormat('ko-KR');
   const cleanString = (v, max) => typeof v === 'string' && v === v.trim() && v.length > 0 && v.length <= max && !/[\u0000-\u001F\u007F]/u.test(v);
   function showState(message) {
@@ -147,24 +172,36 @@
   }
   async function refresh(showLoading = false) {
     clearTimeout(scheduled);
-    request?.abort();
+    const period = active.dataset.period;
     if (!endpoint) {
       showState('공개 랭킹 집계 준비 중이에요.');
       return;
     }
+    if (document.hidden) return;
+    const remaining = retryDelay();
+    if (remaining) {
+      if (showLoading || table.hidden) showState('랭킹을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.');
+      planRefresh(remaining);
+      return;
+    }
+    if (request && inFlightPeriod === period) return;
+    request?.abort();
     const current = new AbortController();
     request = current;
-    const period = active.dataset.period;
+    inFlightPeriod = period;
     const target = new URL(endpoint);
     target.searchParams.set('period', period);
     if (showLoading) showState('랭킹을 불러오는 중이에요.');
     const timeout = setTimeout(() => current.abort(), 10000);
+    let response;
     try {
-      const response = await fetch(target,{signal:current.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{Accept:'application/json'}});
+      response = await fetch(target,{signal:current.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{Accept:'application/json'}});
       if (!response.ok) throw new Error('Unavailable');
       const data = await response.json();
       if (!Array.isArray(data.rows)) throw new Error('Invalid response');
       if (request !== current) return;
+      failures = 0;
+      notBefore = 0;
       render(data.rows);
       const cards = portraitCards;
       if (cards.size) {
@@ -177,10 +214,17 @@
         } catch { /* The leaderboard remains usable even if portraits cannot be loaded. */ }
       }
     } catch {
-      if (request === current) showState('랭킹을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.');
+      if (request === current) {
+        pauseRetries(response);
+        showState('랭킹을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.');
+      }
     } finally {
       clearTimeout(timeout);
-      if (request === current && !document.hidden) scheduled = setTimeout(refresh,30000);
+      if (request === current) {
+        request = undefined;
+        inFlightPeriod = undefined;
+        planRefresh(retryDelay() || 30000);
+      }
     }
   }
   function select(tab) {
