@@ -1,0 +1,11 @@
+.comparison-site-header{box-sizing:border-box;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(12px,2.3vw,34px);min-height:68px;padding:0 max(3vw,calc((100vw - 1640px)/2));background:#0b1530f5;border-bottom:1px solid #3c5b86}
+.comparison-site-header .brand-lockup{width:clamp(144px,15vw,179px);flex:none;display:flex;align-items:center;justify-content:flex-start}
+.comparison-site-header .brand-artwork{display:block;width:70%;height:auto;overflow:hidden}
+.comparison-site-header #nav{display:flex;align-items:center;gap:clamp(3px,.65vw,10px);min-width:0;overflow-x:auto;padding:.3rem 0 .35rem;margin:0;scrollbar-width:thin}
+.comparison-site-header #nav a{display:inline-flex;align-items:center;justify-content:center;min-height:41px;white-space:nowrap;padding:5px 10px;border:1px solid transparent;border-bottom:2px solid transparent;color:#c5d4e9;font-size:.9rem;text-decoration:none}
+.comparison-site-header #nav .home-mode-switch{display:flex;align-items:center;flex:none;gap:4px;padding:4px;border:1px solid #3c5b86;border-radius:9px}
+.comparison-site-header #nav .home-mode-switch a{min-height:35px;font-size:.79rem;padding:4px 9px}
+.comparison-site-header #nav a:hover,.comparison-site-header #nav a[aria-current]{background:#29374f;color:#ffe2a2;border-bottom-color:#ffcc75}
+.comparison-site-header #nav a:focus-visible{outline:2px solid #ffcc75;outline-offset:-2px}
+@media(max-width:1050px){.comparison-site-header{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 4vw 0;gap:3px}.comparison-site-header #nav{width:100%}}
+@media(max-width:420px){.comparison-site-header .brand-lockup{width:clamp(117px,34vw,142px)}.comparison-site-header #nav a{font-size:.8rem}}

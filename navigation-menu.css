@@ -1,0 +1,11 @@
+#nav .nav-info-trigger{display:inline-flex;align-items:center;justify-content:center;gap:.23rem;flex:none;white-space:nowrap}
+#nav .nav-info-trigger svg{width:.85em;height:.85em;transition:transform .14s ease}
+#nav .nav-info-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+#nav .nav-info-trigger:is([aria-expanded="true"],[data-section-current]){color:#ffe0a6;border-bottom-color:#ffca77}
+#nav .nav-info-menu{position:fixed;inset:auto;margin:0;padding:.32rem;min-width:8.4rem;max-width:calc(100vw - 1rem);border:1px solid #4b6689;border-radius:9px;background:#17273f;color:#e8f1ff;box-shadow:0 12px 28px #060f1ab0;overflow:auto}
+#nav .nav-info-menu:popover-open{display:grid;gap:.15rem}
+#nav .nav-info-menu :is(button,a){display:block;min-height:42px;margin:0;padding:.57rem .72rem;border:1px solid transparent;border-radius:5px;text-align:left;text-decoration:none;color:#e8f1ff;background:transparent;font-size:.89rem;font-weight:700;white-space:nowrap}
+#nav .nav-info-menu :is(button,a):is(:hover,:focus-visible,[aria-current="page"]){color:#ffe3aa;background:#2a3f5c;border-color:#59799e}
+.comparison-site-header #nav .nav-info-trigger{min-height:41px;padding:.4rem .62rem;border:1px solid transparent;border-bottom:2px solid transparent;background:transparent;color:#c5d4e9;font:inherit;font-size:.9rem;cursor:pointer}
+.comparison-site-header #nav .nav-info-trigger:hover{color:#ffe2a2;background:#29374f}
+@media(prefers-reduced-motion:reduce){#nav .nav-info-trigger svg{transition:none}}

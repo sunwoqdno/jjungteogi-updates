@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <title>시공의 균열 지도 표식</title>
+ <desc>게임 지도에 표시되는 보라색 마름모와 소용돌이 문양을 배경 없이 다시 그린 표식</desc>
+ <defs><linearGradient id="rim" x1="0" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f2e4ff"/><stop offset=".5" stop-color="#9e88cc"/><stop offset="1" stop-color="#ded1f2"/></linearGradient><linearGradient id="spin" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#d4c6f8"/><stop offset="1" stop-color="#8775ad"/></linearGradient></defs>
+ <path d="M32 5 58 31 33 59 6 34Z" fill="#131222" stroke="#151626" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M32 5 58 31 33 59 6 34Z" fill="#342849" stroke="url(#rim)" stroke-width="2.8" stroke-linejoin="round"/>
+ <path d="M32 13 49 31 33 50 15 34Z" fill="#1e1a2e" stroke="#9180ad" stroke-width="1.1"/>
+ <path d="M18 32c4-11 12-16 19-13 5 2 6 7 3 11 0-5-4-7-8-6-5 1-7 7-5 11 2 4 7 6 12 3-2 5-7 8-13 6-6-1-10-7-8-12z" fill="url(#spin)"/>
+ <path d="M46 31c-1 7-6 12-13 13-4 1-7-1-9-4 5 2 10 0 12-4s0-8-4-10c5-1 10 2 10 7 0 1 0 2-1 3l5-5z" fill="#786496"/>
+</svg>

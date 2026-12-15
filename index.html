@@ -1,244 +1,168 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta name="google-site-verification" content="_7lyILi_-qgW7rkp4w-x7QMGbSJcPtW5b7SvFHQmjaE" />
-<link rel="icon" type="image/svg+xml" href="jjungteogi-j.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="쭝터기(JJUNGTEOGI)는 한국에서 개발한 아이온2 한국 서버용 Windows 프로그램입니다. PvP 교전 상대 장비 정보조회, 최근 교전 기록, RP 증감과 어비스 일정을 제공합니다.">
-  <meta property="og:title" content="쭝터기 | 아이온2 PvP 실시간 장비 정보조회">
-  <meta property="og:site_name" content="JJUNGTEOGI">
-  <meta property="og:description" content="쭝터기(JJUNGTEOGI)는 한국에서 개발한 아이온2 한국 서버용 Windows 프로그램입니다. PvP 교전 상대 장비 정보조회, 최근 교전 기록, RP 증감과 어비스 일정을 제공합니다.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:url" content="https://sunwoqdno.github.io/jjungteogi-updates/">
-  <meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://sunwoqdno.github.io/jjungteogi-updates/">
-  <link rel="sitemap" type="application/xml" href="sitemap.xml">
-  <meta name="apple-mobile-web-app-title" content="JJUNGTEOGI">
-  <link rel="manifest" href="site.webmanifest">
-  <title>쭝터기 | 아이온2 PvP 실시간 장비 정보조회</title>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sunwoqdno.github.io/jjungteogi-updates/#website","url":"https://sunwoqdno.github.io/jjungteogi-updates/","name":"쭝터기","alternateName":"JJUNGTEOGI","inLanguage":"ko-KR","description":"쭝터기(JJUNGTEOGI)는 한국에서 개발한 아이온2 한국 서버용 Windows 프로그램입니다. PvP 교전 상대 장비 정보조회, 최근 교전 기록, RP 증감과 어비스 일정을 제공합니다."},{"@type":"SoftwareApplication","@id":"https://sunwoqdno.github.io/jjungteogi-updates/#app","name":"쭝터기","alternateName":"JJUNGTEOGI","url":"https://sunwoqdno.github.io/jjungteogi-updates/","description":"쭝터기(JJUNGTEOGI)는 한국에서 개발한 아이온2 한국 서버용 Windows 프로그램입니다. PvP 교전 상대 장비 정보조회, 최근 교전 기록, RP 증감과 어비스 일정을 제공합니다.","inLanguage":"ko-KR","operatingSystem":"Windows","applicationCategory":"GameApplication","countryOfOrigin":{"@type":"Country","name":"대한민국"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["PvP 교전 상대 장비 정보조회","최근 교전 정보 확인","RP 증감 표시","어비스 일정"]}]}</script>
-  <style>
-    :root{font-family:Inter,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:dark;--bg:#080d18;--panel:#111b2c;--panel2:#152238;--stroke:#27364b;--muted:#98a9c3;--white:#f5f8ff;--mint:#71e1c0;--blue:#78a9fa}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse 760px 470px at 85% 0%,rgba(32,90,146,.18),transparent 75%),radial-gradient(ellipse 650px 600px at 8% 17%,rgba(23,100,95,.12),transparent 74%),var(--bg);color:var(--white);min-height:100vh}
-    a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}.container{width:min(1100px,calc(100% - 44px));margin:auto}
-    .top{height:82px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(8,13,24,.67);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
-    .bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;font-size:23px}.mark{width:41px;height:41px;border-radius:13px;background:linear-gradient(135deg,#1d957e,#317dc5);display:grid;place-items:center;font-size:23px;color:white;box-shadow:0 0 25px rgba(38,173,153,.15)}.logo small{font-weight:600;letter-spacing:.09em;color:var(--muted);font-size:10px;display:block;margin-top:2px}
-    nav{display:flex;align-items:center;gap:27px;color:#b5c2d8;font-weight:600;font-size:14px}nav a:hover,.link:hover{color:var(--mint)}.nav-cta{border:1px solid var(--stroke);padding:11px 17px;border-radius:12px;color:#e9f2ff;white-space:nowrap}
-    .hero{padding:92px 0 78px;display:grid;grid-template-columns:1.14fr .86fr;align-items:center;gap:45px}.eyebrow{font-size:12px;letter-spacing:.18em;font-weight:800;color:var(--mint);text-transform:uppercase}.hero h1{font-size:clamp(44px,6vw,75px);letter-spacing:-.075em;line-height:1.12;margin:18px 0 21px}.hero h1 span{background:linear-gradient(100deg,#7ceac9 5%,#86b5fd 94%);background-clip:text;-webkit-background-clip:text;color:transparent}.lead{font-size:17px;line-height:1.9;color:#adbcd2;max-width:590px;word-break:keep-all;margin:0}.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:29px}.btn{border-radius:13px;padding:15px 21px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:800;cursor:pointer;border:1px solid var(--stroke);transition:transform .15s,background .15s}.btn:hover{transform:translateY(-2px)}.btn-primary{border-color:#67cfb4;color:#06211d;background:linear-gradient(110deg,#70e6c1,#85c0fa);box-shadow:0 12px 40px rgba(74,189,170,.17)}.btn-secondary{background:#152033;color:#d8e5f8}.meta{display:flex;flex-wrap:wrap;gap:12px;color:#849ab8;font-size:12px;margin-top:21px}.meta span+span:before{content:"•";padding-right:12px;color:#5e7189}
-    .window{border:1px solid #30415a;border-radius:24px;background:linear-gradient(145deg,rgba(25,43,66,.96),rgba(14,24,40,.98));box-shadow:0 30px 90px #0008,0 0 0 8px rgba(255,255,255,.015);overflow:hidden;transform:rotate(1deg)}.window-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2a3a50;padding:16px 20px}.dots{display:flex;gap:6px}.dots i{display:block;width:8px;height:8px;border-radius:50%;background:#43546b}.window-title{font-weight:800;color:#ccd9eb;font-size:12px;letter-spacing:.04em}.live-pill{font-size:11px;font-weight:700;background:#183b36;color:#85e7cb;padding:6px 10px;border-radius:100px}.preview{padding:20px}.mini-row{background:#111d30;border:1px solid #2b3d56;padding:15px;border-radius:13px;margin-bottom:11px;display:flex;gap:11px;align-items:center}.avatar{width:37px;height:37px;display:grid;place-items:center;flex:0 0 auto;border-radius:10px;color:#e1eeff;background:#2a4563;font-weight:900}.avatar.a2{background:#164940;color:#8debd0}.avatar.a3{background:#443453;color:#edd2f5}.mini-content{min-width:0;flex:1}.mini-title{font-size:13px;font-weight:800}.mini-sub{font-size:11px;color:#91a5bf;margin-top:4px}.mini-right{color:#b0d8f9;font-weight:800;font-size:12px}.mock-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:16px}.mock-stat{border:1px solid #2b3e55;background:#13233a;border-radius:13px;padding:16px}.mock-stat strong{font-size:22px}.mock-stat span{display:block;font-size:11px;color:#9bb1cb;margin-top:7px}.preview-note{margin:12px 0 0;color:#7e92ab;font-size:10px;text-align:right}
-    section{scroll-margin-top:106px}.section{padding:62px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:26px}.kicker{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.13em}.section h2{font-size:clamp(27px,3vw,35px);letter-spacing:-.05em;margin:8px 0 0}.section p.sub{color:var(--muted);font-size:14px;line-height:1.8;margin:9px 0 0}.link{color:#b4c5dc;font-size:13px;font-weight:700}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.webtool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:linear-gradient(145deg,rgba(20,34,52,.95),rgba(13,23,38,.96));border:1px solid var(--stroke);border-radius:19px;padding:25px}.card-ico{width:44px;height:44px;border-radius:13px;background:#183b44;color:#90ead2;display:grid;place-items:center;font-size:22px}.card h3{margin:18px 0 9px;font-size:17px;letter-spacing:-.03em}.card p{margin:0;font-size:13px;color:#9dadc7;line-height:1.8;word-break:keep-all}
-    .download-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;border:1px solid #356258;background:linear-gradient(115deg,rgba(24,71,64,.65),rgba(23,43,69,.75));border-radius:21px;padding:28px 30px}.download-panel h3{font-size:23px;letter-spacing:-.04em;margin:4px 0 7px}.download-panel p{font-size:13px;color:#a8c8c9;margin:0;line-height:1.7}.version{font-size:12px;color:#8be5ca;font-weight:800}.download-side{display:flex;flex-direction:column;align-items:end;gap:8px}.download-side small{font-size:11px;color:#9bb9bc}.changelog{display:grid;gap:10px;margin-top:18px}.release{border:1px solid #27384d;background:rgba(17,28,45,.82);border-radius:14px;padding:17px 20px;display:flex;gap:18px;justify-content:space-between;align-items:center}.release strong{display:block;font-size:14px}.release small{font-size:11px;color:#91a5bd;display:block;margin-top:6px}.release a{font-size:12px;color:#8fcefa;font-weight:700;white-space:nowrap}.release a:hover{text-decoration:underline}
-    .notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.notice{padding:27px;border-radius:18px;background:#101b2c;border:1px solid var(--stroke)}.notice strong{font-size:16px}.notice p{font-size:13px;color:#a0b1c9;line-height:1.85;margin:10px 0 0}.tag{font-size:10px;color:#9de8d4;background:#183c37;padding:5px 8px;border-radius:6px;font-weight:800;display:inline-block;margin-bottom:13px}
-    .info-box{border:1px dashed #34506b;border-radius:18px;padding:26px 28px;display:flex;gap:18px;align-items:start;background:rgba(15,27,44,.6)}.info-icon{font-size:24px}.info-box h3{margin:0;font-size:16px}.info-box p{color:#9caec6;font-size:13px;line-height:1.9;margin:8px 0 0}
-    footer{border-top:1px solid #1e2b3d;padding:35px 0 44px;margin-top:45px}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-inner p{font-size:12px;color:#8194ad;margin:5px 0}.footer-links{display:flex;gap:20px;font-size:12px;color:#a0b3ca}
-    .tool-link{color:#84d6e9;font-weight:800}.tool-link:hover{text-decoration:underline;color:#a0efd4}@media(max-width:800px){.hero{grid-template-columns:1fr;padding:67px 0 45px;gap:40px}.window{max-width:520px;transform:none}.feature-grid{grid-template-columns:1fr 1fr}.top{height:72px}nav{gap:13px}nav a.nav-hide{display:none}.container{width:min(100% - 30px,1100px)}.section{padding:43px 0}}
-    @media(max-width:550px){.hero h1{font-size:45px}.lead{font-size:15px}.feature-grid,.webtool-grid,.notice-grid{grid-template-columns:1fr}.section-head{display:block}.section-head .link{display:inline-block;margin-top:14px}.download-panel{grid-template-columns:1fr;padding:24px}.download-side{align-items:stretch}.download-side .btn{width:100%}.download-side small{text-align:center}.logo{font-size:20px}.nav-cta{padding:10px 12px}.release{gap:10px;padding:15px}.window{border-radius:18px}footer{margin-top:20px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-  .jjung-brand-icon{display:inline-block;width:36px;height:36px;border-radius:9px;object-fit:contain;vertical-align:middle;flex:none;margin-right:7px;box-shadow:none} .logo .jjung-brand-icon{width:41px;height:41px;border-radius:13px;margin-right:0} .footer-inner .jjung-brand-icon{width:31px;height:31px;border-radius:9px}
-
-    .cube-feature{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:36px;padding:38px;border:1px solid #34535c;border-radius:24px;background:radial-gradient(ellipse at 83% 30%,rgba(55,145,139,.16),transparent 65%),linear-gradient(135deg,#142237,#0e1929)}.cube-feature h2{font-size:clamp(28px,4vw,42px);line-height:1.22;margin:12px 0 16px;word-break:keep-all}.cube-feature .cube-lead{font-size:15px;color:#b5c5d8;line-height:1.85;word-break:keep-all}.cube-points{display:grid;gap:16px;margin-top:24px}.cube-point{display:flex;gap:12px;align-items:flex-start}.cube-point b{display:block;font-size:14px;color:#e6f3fc;margin-bottom:4px}.cube-point small{display:block;font-size:12px;line-height:1.7;color:#a3b5cc;word-break:keep-all}.cube-index{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid #36605f;color:var(--mint);font-size:11px;font-weight:800}.cube-demo{min-width:0;padding:20px;border-radius:20px;border:1px solid #30495b;background:#0a1523}.cube-demo-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#93a8c1;letter-spacing:.08em;font-weight:800}.cube-demo svg{width:100%;max-height:235px;display:block;margin:12px auto}.cube-modes{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.cube-modes span{border:1px solid #324b60;background:#142337;border-radius:8px;padding:8px 11px;color:#c3d7e9;font-size:11px;font-weight:700}.cube-demo-note{font-size:11px;line-height:1.6;color:#91a5bd;text-align:center;margin:14px 0 0}.cube-feature .cube-caveat{font-size:11px;line-height:1.7;color:#91a5bd;margin:20px 0 0;word-break:keep-all}@media(max-width:800px){.cube-feature{grid-template-columns:1fr;padding:26px;gap:26px}.cube-demo{max-width:480px;width:100%;justify-self:center}}@media(max-width:550px){.cube-feature{padding:20px}.cube-demo{padding:14px}.cube-feature h2{font-size:30px}}
-</style>
-</head>
-<body>
-<header class="top">
-  <div class="container bar">
-    <a class="logo" href="#top" aria-label="쭝터기 첫 화면"><img class="jjung-brand-icon" src="jjungteogi-j.svg" width="36" height="36" alt="" aria-hidden="true"><span>쭝터기<small>AION2 REALTIME GEAR LOOKUP</small></span></a>
-    <nav aria-label="주 메뉴">
-      <a class="nav-hide" href="equipment.html">실시간 장비조회</a><a class="nav-hide" href="schedule.html">어비스 일정</a><a class="nav-hide" href="feedback.html">문의</a>
-      <a class="nav-hide" href="#updates">업데이트</a>
-      <a class="nav-hide" href="#notice">공지사항</a>
-      <a href="ranking.html" style="white-space:nowrap">PvP 랭킹</a>
-      <a class="nav-cta" href="download.html">다운로드 ↗</a>
-    </nav>
-  </div>
-</header>
-<main id="top">
-  <div class="container hero">
-    <div>
-      <div class="eyebrow">AION2 · KOREA SERVER · REALTIME EQUIPMENT LOOKUP</div>
-      <h1>아이온2 PvP<br><span>실시간 장비 정보조회</span></h1>
-      <p class="lead">쭝터기(JJUNGTEOGI)는 한국에서 개발한 아이온2 PvP 실시간 상대 장비 정보조회 프로그램입니다. 교전 중 상대 장비·세트 정보를 확인하고 최근 교전과 RP 증감을 한 화면에서 관리하세요. 장비 조회는 프로그램 설치 후 이용할 수 있습니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" id="hero-download" href="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.147/Jjungteogi.exe" rel="noopener noreferrer">↓ 최신 버전 다운로드</a>
-        <a class="btn btn-secondary" href="equipment.html">실시간 장비조회 기능 →</a><a class="btn btn-secondary" href="schedule.html">어비스 일정 ↗</a><a class="btn btn-secondary" href="#hidden-cube">히든큐브 기능 →</a>
-      </div>
-      <div class="meta"><span>Windows 64-bit</span><span>무료 배포</span><span>한국에서 개발·배포</span><span>아이온2 한국 서버 기준</span></div>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>쭝터기 | 아이온2 PvP 인텔리전스</title><link rel="canonical" href="https://sunwoqdno.github.io/jjungteogi-updates/"><style>
+:root{color-scheme:dark;--bg:#0b0e15;--panel:#131824;--line:#252c3c;--muted:#929eb2;--text:#eaf0fc;--accent:#a6b4ff;--cyan:#6ee7cb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% 0,#1b2440 0,transparent 39%),var(--bg);font:14px/1.6 Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--text)}button,input,select{font:inherit}button,a,select{cursor:pointer}a{color:inherit;text-decoration:none}button{color:inherit;background:#222b3b;border:1px solid var(--line);border-radius:9px;padding:9px 14px;transition:.2s}button:hover,a.tile:hover{border-color:#8395e4;transform:translateY(-2px)}button.active{background:#a6b4ff;color:#101525;border-color:transparent;font-weight:700}header{height:72px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:30px;padding:0 4vw;background:#0b0e15e8;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff10}.brand{font-size:22px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.brand span{color:var(--accent)}nav{display:flex;gap:6px;flex:1}nav button{background:none;border:0;color:var(--muted);white-space:nowrap}nav button.active{background:#232c45;color:var(--accent)}.profile{display:flex;align-items:center;gap:10px;font-size:12px;white-space:nowrap}.avatar{display:grid;place-items:center;width:37px;height:37px;background:#28334a;border:1px solid #435175;border-radius:50%;font-size:19px}main{max-width:1440px;margin:auto;padding:38px 4vw 65px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero{padding:35px 30px;border:1px solid #35405d;border-radius:20px;background:linear-gradient(116deg,#1d2740,#121725 65%,#18212e);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #a6b4ff22;box-shadow:0 0 0 35px #a6b4ff08,0 0 0 70px #a6b4ff05;right:9%;top:-90px;border-radius:50%;pointer-events:none;animation:float 9s ease-in-out infinite}.hero>*{z-index:1}.hero h1{font-size:clamp(26px,4vw,43px);letter-spacing:-2px;line-height:1.25;margin:10px 0}.hero p,.muted{color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:6px;background:#6ee7cb15;color:var(--cyan);border:1px solid #6ee7cb30;padding:4px 10px;border-radius:22px;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.clock{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:22px}.panel{background:linear-gradient(145deg,#161b28,#111620);border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0;animation:rise .45s both}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-title h2,h2{font-size:18px;letter-spacing:-.5px;margin:0}.big{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-1px}.sub{font-size:12px;color:var(--muted)}.tile{display:block;border:1px solid var(--line);border-radius:10px;background:#131925;padding:13px;transition:.2s;margin-top:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font-size:12px;padding:6px 10px}.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.medal{position:relative;overflow:hidden;text-align:center;padding:18px 8px;border-radius:12px;background:#1b2232;border:1px solid #354464}.medal:first-child{background:linear-gradient(145deg,#332b22,#1b2232);border-color:#bfa46b}.medal:first-child:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#f7d78914 50%,transparent 62%);animation:shine 5s infinite}.medal .rank{font-size:12px;letter-spacing:2px;color:#d9c38c;font-weight:800}.medal b{font-size:19px}.medal strong{display:block;font-variant-numeric:tabular-nums;color:var(--accent);font-size:18px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:13px}th,td{padding:12px 10px;border-bottom:1px solid #ffffff0b}th{font-size:11px;color:var(--muted);font-weight:600}td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}tr:hover td{background:#ffffff04}.job{display:inline-flex;align-items:center;gap:6px}.job img{width:21px;height:21px;object-fit:contain}.job svg,.icon{width:21px;height:21px;vertical-align:middle;color:var(--accent)}.line{height:1px;background:var(--line);margin:16px 0}.hidden{display:none!important}input,select{padding:10px;border:1px solid var(--line);background:#0c111b;color:var(--text);border-radius:8px;max-width:100%}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.notice{border-left:3px solid #a6b4ff;padding:12px 14px;background:#a6b4ff0b;border-radius:6px;color:#b9c5dd}.list{display:grid;gap:8px}.event{display:flex;justify-content:space-between;align-items:center;background:#101621;padding:11px 12px;border-radius:9px;gap:10px}.event svg{margin-right:8px}.event b{white-space:nowrap}.empty{padding:35px 8px;text-align:center;color:var(--muted)}.empty .avatar{margin:0 auto 13px;width:58px;height:58px}.stat{display:flex;flex-direction:column;gap:4px}.footer{margin-top:30px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.gold{color:#f3c97d}.teal{color:var(--cyan)}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes float{50%{transform:translateY(15px) rotate(15deg)}}@keyframes shine{0%,35%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}@media(max-width:960px){header{height:auto;flex-wrap:wrap;padding:14px 4vw;gap:9px}nav{order:3;overflow:auto;flex-basis:100%}.profile{margin-left:auto}.span4,.span8{grid-column:span 6}}@media(max-width:650px){main{padding:20px 4vw}.hero{padding:22px 18px;display:block}.hero:after{display:none}.grid{gap:10px}.span4,.span6,.span8{grid-column:span 12}.panel{padding:15px}.podium{gap:6px}.medal strong{font-size:13px}.medal b{font-size:15px}.section-title{flex-wrap:wrap}.profile .sub{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="theme.css?v=41b3122dc9f3"><link rel="stylesheet" href="navigation-menu.css?v=80d89c0e2dea"></head><body data-home-mode="guest"><a class="skip-main" href="#mainContent">본문으로 건너뛰기</a><header><a class="brand brand-lockup" href="#home" aria-label="쭝터기 홈">
+<svg viewBox="115 56 513 126" class="brand-artwork" aria-hidden="true" focusable="false">
+<defs>
+ <path id="jjBrandJ" transform="translate(89 32) scale(.33)" d="M326 96 H427 L388 325 C377 394 331 431 258 431 H217 C145 431 107 395 110 346 C111 328 116 305 122 288 H215 L208 321 C204 341 216 351 234 351 C262 351 279 332 285 303 Z"/>
+ <path id="jjBrandGem" transform="translate(89 32) scale(.33)" d="M217 123 L308 96 L286 190 L189 228 Z"/>
+ <g id="jjBrandWord"><path transform="translate(251.000 139) scale(0.0268555 -0.0268555)" d="M567 -20Q335 -20 201.5 101.5Q68 223 68 448V535H373V443Q373 336 425.5 281.0Q478 226 567 226Q656 226 708.0 281.0Q760 336 760 444V1490H1062V449Q1062 223 930.0 101.5Q798 -20 567 -20Z"/><path transform="translate(284.491 139) scale(0.0268555 -0.0268555)" d="M567 -20Q335 -20 201.5 101.5Q68 223 68 448V535H373V443Q373 336 425.5 281.0Q478 226 567 226Q656 226 708.0 281.0Q760 336 760 444V1490H1062V449Q1062 223 930.0 101.5Q798 -20 567 -20Z"/><path transform="translate(317.981 139) scale(0.0268555 -0.0268555)" d="M749 -21Q565 -21 426.5 47.5Q288 116 211.5 238.0Q135 360 135 523V1490H440V548Q440 461 478.5 393.5Q517 326 586.5 287.5Q656 249 749 249Q843 249 912.5 287.5Q982 326 1020.5 393.5Q1059 461 1059 548V1490H1365V523Q1365 360 1288.0 238.0Q1211 116 1072.5 47.5Q934 -21 749 -21Z"/><path transform="translate(359.581 139) scale(0.0268555 -0.0268555)" d="M135 0V1490H475L946 736Q982 678 1019.0 610.0Q1056 542 1094.5 459.0Q1133 376 1171 272H1140Q1133 355 1127.5 449.0Q1122 543 1118.0 629.0Q1114 715 1114 775V1490H1426V0H1085L657 684Q610 761 570.0 833.5Q530 906 486.5 993.5Q443 1081 383 1203H422Q428 1095 434.0 996.0Q440 897 443.5 816.5Q447 736 447 685V0Z"/><path transform="translate(402.853 139) scale(0.0268555 -0.0268555)" d="M795 -20Q586 -20 428.5 72.5Q271 165 182.5 336.5Q94 508 94 743Q94 985 186.0 1156.5Q278 1328 435.0 1419.0Q592 1510 788 1510Q914 1510 1022.5 1473.5Q1131 1437 1215.5 1370.0Q1300 1303 1353.5 1211.5Q1407 1120 1423 1009H1113Q1097 1063 1068.5 1105.5Q1040 1148 999.5 1178.0Q959 1208 907.0 1223.5Q855 1239 793 1239Q678 1239 590.0 1181.5Q502 1124 453.0 1014.0Q404 904 404 746Q404 588 452.5 477.5Q501 367 589.0 309.0Q677 251 797 251Q905 251 982.0 290.0Q1059 329 1100.5 401.5Q1142 474 1142 571L1206 562H818V794H1438V608Q1438 412 1355.0 271.5Q1272 131 1127.0 55.5Q982 -20 795 -20Z"/><path transform="translate(445.484 139) scale(0.0268555 -0.0268555)" d="M75 1237V1490H1292V1237H837V0H531V1237Z"/><path transform="translate(481.866 139) scale(0.0268555 -0.0268555)" d="M135 0V1490H1132V1237H440V877H1080V628H440V253H1134V0Z"/><path transform="translate(516.622 139) scale(0.0268555 -0.0268555)" d="M789 -20Q592 -20 434.5 70.0Q277 160 185.5 331.0Q94 502 94 744Q94 987 185.5 1158.5Q277 1330 434.5 1420.0Q592 1510 789 1510Q987 1510 1144.0 1420.0Q1301 1330 1392.5 1158.5Q1484 987 1484 744Q1484 502 1392.5 331.0Q1301 160 1144.0 70.0Q987 -20 789 -20ZM789 251Q905 251 991.5 307.5Q1078 364 1126.0 474.5Q1174 585 1174 744Q1174 905 1126.0 1015.5Q1078 1126 991.5 1182.5Q905 1239 789 1239Q674 1239 587.0 1182.0Q500 1125 452.0 1014.5Q404 904 404 744Q404 585 452.0 475.0Q500 365 587.0 308.0Q674 251 789 251Z"/><path transform="translate(560.347 139) scale(0.0268555 -0.0268555)" d="M795 -20Q586 -20 428.5 72.5Q271 165 182.5 336.5Q94 508 94 743Q94 985 186.0 1156.5Q278 1328 435.0 1419.0Q592 1510 788 1510Q914 1510 1022.5 1473.5Q1131 1437 1215.5 1370.0Q1300 1303 1353.5 1211.5Q1407 1120 1423 1009H1113Q1097 1063 1068.5 1105.5Q1040 1148 999.5 1178.0Q959 1208 907.0 1223.5Q855 1239 793 1239Q678 1239 590.0 1181.5Q502 1124 453.0 1014.0Q404 904 404 746Q404 588 452.5 477.5Q501 367 589.0 309.0Q677 251 797 251Q905 251 982.0 290.0Q1059 329 1100.5 401.5Q1142 474 1142 571L1206 562H818V794H1438V608Q1438 412 1355.0 271.5Q1272 131 1127.0 55.5Q982 -20 795 -20Z"/><path transform="translate(602.978 139) scale(0.0268555 -0.0268555)" d="M440 1490V0H135V1490Z"/></g>
+ <clipPath id="jjBrandShape"><use href="#jjBrandJ"/><use href="#jjBrandGem"/><use href="#jjBrandWord"/></clipPath>
+ <linearGradient id="jjBrandGlow"><stop offset="0" stop-color="#def0ff" stop-opacity="0"/><stop offset=".38" stop-color="#98e1ff" stop-opacity=".35"/><stop offset=".51" stop-color="#fff" stop-opacity="1"/><stop offset=".64" stop-color="#ebf9ff" stop-opacity=".67"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="jjBrandReveal"><stop offset="0" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="jjBrandWordMask" maskUnits="userSpaceOnUse" x="241" y="82" width="391" height="72"><rect class="brand-word-mask" x="241" y="82" width="400" height="72" fill="url(#jjBrandReveal)"/></mask>
+</defs>
+<use class="brand-mark-gem" href="#jjBrandGem" fill="#087cfa"/>
+<use class="brand-mark-j" href="#jjBrandJ" fill="#eaf4ff"/>
+<g mask="url(#jjBrandWordMask)"><use class="brand-wordmark" href="#jjBrandWord" fill="#e1ecfc"/></g>
+<g clip-path="url(#jjBrandShape)"><rect class="brand-light" x="80" y="34" width="82" height="158" fill="url(#jjBrandGlow)" transform="skewX(-11)"/></g>
+</svg></a><nav id="nav" aria-label="주 메뉴"><button type="button" data-page="home">홈</button><button data-page="ranking">PvP 랭킹</button><button data-page="schedule">어비스 현황</button><button data-page="intel">전력 분석</button><button data-page="combat" data-combat-history>교전기록</button><button type="button" id="navInfoTrigger" class="nav-info-trigger" popovertarget="navInfoMenu" aria-controls="navInfoMenu" aria-expanded="false">정보 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="navInfoMenu" class="nav-info-menu" popover="auto" role="group" aria-label="정보"><button type="button" data-page="patch">패치정보</button><button type="button" data-page="tools">계산기</button></div><button type="button" data-page="feedback">문의 및 버그제보</button></nav><div class="account-controls"><button class="profile" data-page="character" data-member-only><span class="avatar"><img alt="" hidden><span aria-hidden="true" class="link-placeholder">○</span></span><span class="self-profile-copy"><span class="self-name"><img class="self-job" data-self-job alt="" hidden><span id="appProfileName">내 캐릭터</span></span><span class="self-server" id="appProfileServer">캐릭터 확인 중</span></span><span class="top-profile-auth-dot" data-self-auth data-auth-style="dot" data-connected="0" role="img" aria-label="앱 연결 확인 중"></span></button><button id="openAppSignin" class="signin-trigger" type="button" aria-haspopup="dialog">로그인</button><a class="header-download" href="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.153/Jjungteogi.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>최신버전 다운로드</span></a></div></header><main id="mainContent" tabindex="-1">
+<section id="home" class="page"><div class="hero home-hero"><div class="hero-duel" aria-hidden="true"><canvas></canvas><div class="ab-word">AION<span>2</span></div></div><div class="hero-copy"><span class="eyebrow">AION 2 · PVP INTELLIGENCE</span><h1 class="home-brand-title">아이온2 PvP 인텔리전스</h1><p>실시간 장비조회, 히든큐브 네비, PVP 교전기록</p><div class="chips"><a class="hero-action latest-download" href="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.153/Jjungteogi.exe">최신버전 다운로드</a></div></div><div class="hero-clock"><span class="pill"><i class="dot"></i> 어비스 현황</span><div class="clock" id="clock"></div><div class="sub">한국 표준시 · KST</div></div></div><div class="grid home-main-grid"><article class="panel span6 home-feature-half home-weekly-ranking"><div class="cup-title"><div><span class="eyebrow">ABYSS SERVER RANKING</span><h2>어비스 주간랭킹</h2></div><div class="cup-actions"><button data-page="ranking" type="button">전체 랭킹</button></div></div><p class="cup-intro">아이온2 RP 랭킹</p><div id="homePodium" class="podium"></div></article><article id="serverCup" class="panel span6 server-cup home-feature-half" aria-labelledby="cupTitle">
+<div class="cup-title"><div><span class="eyebrow">ABYSS SERVER CUP</span><h2 id="cupTitle">어비스 서버랭킹</h2></div><div class="cup-actions"><span class="cup-badge">주간 TOP 3</span></div></div>
+<p class="cup-intro">아이온2 서버별 뜨거운 매칭!</p>
+<ol class="cup-podium" id="serverCupRanks" aria-label="서버 RP 합계 상위 세 서버"></ol>
+</article><article class="panel span6 home-artifact-half home-artifact-overview" aria-labelledby="homeArtifactTitle"><h2 id="homeArtifactTitle">전 서버 아티팩트 현황</h2><div id="homeArtifactList" class="home-artifact-list" role="region" aria-labelledby="homeArtifactTitle" tabindex="0"><p class="sub home-artifact-placeholder">현재 매칭을 확인하고 있습니다.</p></div><div class="home-artifact-actions"><button type="button" data-page="schedule" aria-label="아티팩트 더보기: 어비스 일정으로 이동">더보기</button></div></article><article class="panel span6 home-public-card home-artifact-half"><div class="section-title"><h2>다음 아티팩트</h2><span class="pill">예정</span></div><ul class="artifact-countdown-groups" id="nextArtifact" aria-label="A·B·C 그룹별 점령전 일정"></ul><button data-page="schedule">서버별 일정</button></article><section class="panel span12 home-patch-wrap" aria-labelledby="homeClassPatchTitle">
+ <div class="home-patch-banner">
+  <span class="home-patch-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h18v20H7zM11 11h10m-10 5h10m-10 5h6"/><path d="M26 4v4m-2-2h4"/></svg></span>
+  <div class="home-patch-copy"><span class="eyebrow">CLASS PATCH NOTES</span><h2 id="homeClassPatchTitle">직업패치 바로보기</h2><span class="home-patch-desc">직업을 선택하면 최신 변경 사항이 아래에 표시됩니다.</span></div>
+ </div>
+ <div class="home-patch-body">
+  <div id="homePatchJobs" class="chips patch-job-controls" role="group" aria-label="직업 선택"></div>
+  <p class="sub" id="homePatchFeedStatus">직업패치 갱신 확인 중</p>
+  <div class="notice home-patch-notes" id="homePatchNotice">직업을 선택하세요.</div>
+ </div>
+</section><section class="panel span12 home-community" aria-labelledby="homeCommunityTitle">
+ <div><span class="eyebrow">AION2 LINKS</span><h2 id="homeCommunityTitle">커뮤니티 바로가기</h2></div>
+ <div class="home-community-grid">
+  <article class="community-source" data-community-source="inven" aria-labelledby="community-inven">
+   <a class="community-source-link" href="https://aion2.inven.co.kr/" target="_blank" rel="noopener noreferrer"><span id="community-inven">아이온2 인벤</span><small>커뮤니티</small></a>
+   <div class="community-posts-head"><h3>최근 게시물</h3><span data-feed-status role="status">불러오기 대기</span></div>
+   <ul class="community-posts-list" aria-label="아이온2 인벤 최근 게시물"></ul>
+  </article>
+  <article class="community-source" data-community-source="gallery" aria-labelledby="community-gallery">
+   <a class="community-source-link" href="https://gall.dcinside.com/mgallery/board/lists/?id=aion2" target="_blank" rel="noopener noreferrer"><span id="community-gallery">아이온2 갤러리</span><small>커뮤니티</small></a>
+   <div class="community-posts-head"><h3>최근 게시물</h3><span data-feed-status role="status">불러오기 대기</span></div>
+   <ul class="community-posts-list" aria-label="아이온2 갤러리 최근 게시물"></ul>
+  </article>
+  <article class="community-source" data-community-source="patch" aria-labelledby="community-patch">
+   <a class="community-source-link" href="https://aion2.plaync.com/ko-kr/board/update/list" target="_blank" rel="noopener noreferrer"><span id="community-patch">공식 패치노트</span><small>PLAYNC</small></a>
+   <div class="community-posts-head"><h3>최근 게시물</h3><span data-feed-status role="status">불러오기 대기</span></div>
+   <ul class="community-posts-list" aria-label="공식 패치노트 최근 게시물"></ul>
+  </article>
+  <article class="community-source" data-community-source="cm" aria-labelledby="community-cm">
+   <a class="community-source-link" href="https://aion2.plaync.com/ko-kr/board/cm_story/list" target="_blank" rel="noopener noreferrer"><span id="community-cm">공식 CM 아지트</span><small>PLAYNC</small></a>
+   <div class="community-posts-head"><h3>최근 게시물</h3><span data-feed-status role="status">불러오기 대기</span></div>
+   <ul class="community-posts-list" aria-label="공식 CM 아지트 최근 게시물"></ul>
+  </article>
+ </div>
+</section><aside class="ad-preview span12" aria-label="광고" hidden></aside></div></section>
+<section id="feedback" class="page hidden" aria-labelledby="feedbackTitle">
+ <div class="hero feedback-hero">
+  <div><span class="eyebrow">JJUNGTEOGI SUPPORT</span><h1 id="feedbackTitle">문의 및 버그 제보</h1><p>사용 중 불편했던 점이나 추가하고 싶은 기능을 알려주세요.</p></div>
+  <span class="feedback-private"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg> 익명 · 비공개 접수</span>
+ </div>
+ <div class="feedback-layout feedback-native">
+  <article class="panel feedback-panel" aria-labelledby="feedbackFormTitle">
+   <div class="feedback-panel-head"><div><h2 id="feedbackFormTitle">문의 보내기</h2><p class="sub">로그인 없이 제출할 수 있습니다.</p></div></div>
+   <form id="feedbackForm" method="post" action="/jjungteogi-updates/feedback.html" aria-describedby="feedbackPrivacy">
+    <div class="feedback-fields">
+     <label>문의 유형<select id="feedbackCategory" name="category" required><option value="프로그램 오류">프로그램 오류</option><option value="홈페이지 오류">홈페이지 오류</option><option value="기능 건의">기능 건의</option><option value="일정 정정">일정·정보 정정</option><option value="기타">기타 문의</option></select></label>
+     <label>닉네임 <span class="sub">(선택)</span><input id="feedbackNickname" name="nickname" maxlength="40" autocomplete="nickname" placeholder="비워 두면 익명으로 접수"></label>
     </div>
-    <div class="window" role="img" aria-label="쭝터기 프로그램 정보 카드의 예시 화면. 실제 실행 화면이 아닙니다.">
-      <div class="window-head"><span class="dots"><i></i><i></i><i></i></span><span class="window-title">JJUNGTEOGI · PVP</span><span class="live-pill">UI Preview</span></div>
-      <div class="preview">
-        <div class="mini-row"><span class="avatar a2">P</span><span class="mini-content"><span class="mini-title">교전 정보</span><span class="mini-sub">상대 정보 · 장비 구성</span></span><span class="mini-right">조회</span></div>
-        <div class="mini-row"><span class="avatar">R</span><span class="mini-content"><span class="mini-title">최근 교전 기록</span><span class="mini-sub">전투 이력 정리</span></span><span class="mini-right">기록</span></div>
-        <div class="mini-row"><span class="avatar a3">S</span><span class="mini-content"><span class="mini-title">상대 장비 분석</span><span class="mini-sub">장비 세트와 특성 정보</span></span><span class="mini-right">분석</span></div>
-        <div class="mock-stats"><div class="mock-stat"><strong>1H RP</strong><span>최근 1시간 기록</span></div><div class="mock-stat"><strong>TODAY RP</strong><span>오늘 누적 기록</span></div></div>
-        <p class="preview-note">※ 기능 소개를 위한 개념 이미지이며 실제 측정값이 아닙니다.</p>
-      </div>
-    </div>
-  </div>
-  <section id="about" class="section" aria-label="쭝터기 개발 및 배포 안내">
-    <div class="container">
-      <div class="card">
-        <div class="kicker">ABOUT JJUNGTEOGI</div>
-        <h2>한국에서 만든 아이온2 PvP 실시간 장비조회 프로그램</h2>
-        <p>쭝터기는 대한민국에서 개인 개발·배포하는 한국어 아이온2 PvP 유틸리티입니다. 중국에서 만든 프로그램이 아니며, 아이온2 한국 서버 이용자를 위한 비공식 도구입니다. 프로그램은 이 홈페이지와 연결된 GitHub 저장소에서 무료로 배포합니다.</p>
-      </div>
-    </div>
-  </section>
-  <section id="hidden-cube" class="section" aria-labelledby="cube-heading">
-    <div class="container">
-      <div class="cube-feature">
-        <div>
-          <div class="kicker">NEW · v0.9.136 / HIDDEN CUBE</div>
-          <h2 id="cube-heading">히든큐브, <span style="color:var(--mint)">한눈에 보는 탐색 가이드</span></h2>
-          <p class="cube-lead">게임 화면 위에 표시되는 전용 HUD로 히든큐브 탐색을 보조합니다. 원하는 방식으로 안내 화면을 설정하세요.</p>
-          <div class="cube-points">
-            <div class="cube-point"><span class="cube-index">01</span><div><b>방향 · 거리 안내</b><small>수신한 위치 정보를 바탕으로 목표 방향과 거리를 표시합니다.</small></div></div>
-            <div class="cube-point"><span class="cube-index">02</span><div><b>3가지 HUD 스타일</b><small>레이더, 화살표, 통합 모드 중 원하는 형태를 선택할 수 있습니다.</small></div></div>
-            <div class="cube-point"><span class="cube-index">03</span><div><b>나만의 오버레이</b><small>HUD 위치, 크기, 배경 불투명도를 조절하고 편집 해제 시 게임 입력을 우선합니다.</small></div></div>
-          </div>
-          <p class="cube-caveat">위치·방향 정보의 수신 상태와 게임 환경에 따라 안내가 달라질 수 있습니다.</p>
-        </div>
-        <div class="cube-demo" role="img" aria-label="히든큐브 HUD 개념도: 목표 방향을 화살표로 표시하는 레이더">
-          <div class="cube-demo-head"><span>JJUNGTEOGI · CUBE NAVI</span><span style="color:var(--mint)">HUD</span></div>
-          <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="150" cy="120" r="100" fill="#0c1c2b" stroke="#365869"/>
-            <g fill="none" stroke="#294554"><circle cx="150" cy="120" r="72"/><circle cx="150" cy="120" r="40"/><path d="M50 120h200M150 20v200" stroke-dasharray="4 6"/></g>
-            <path d="M150 120 L181 25 A100 100 0 0 1 241 79 Z" fill="#71e1c0" opacity=".08"/>
-            <g transform="translate(150 120) rotate(38)"><path d="M0 -55 L24 25 L0 12 L-24 25 Z" fill="#71e1c0" stroke="#b2f6e0" stroke-width="1.3"/></g>
-            <circle cx="150" cy="120" r="4" fill="#e8fff8"/>
-            <rect x="212" y="45" width="13" height="13" rx="2" transform="rotate(45 218.5 51.5)" fill="#78a9fa" stroke="#c6dcff"/>
-            <g fill="#92a9bf" font-size="10" font-family="system-ui,sans-serif" text-anchor="middle"><text x="150" y="12">N</text><text x="150" y="237">S</text><text x="39" y="123">W</text><text x="261" y="123">E</text></g>
-          </svg>
-          <div class="cube-modes"><span>레이더</span><span>화살표</span><span>통합</span></div>
-          <p class="cube-demo-note">기능 소개용 개념도 · 실제 탐지 화면 아님</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="features" class="section">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker">FEATURES</div><h2>PvP에 집중하는 기능</h2><p class="sub">전투 중 필요한 정보를 빠르게 확인하는 데 집중합니다.</p></div></div>
-      <div class="feature-grid">
-        <article class="card"><div class="card-ico">⚔</div><h3>최근 교전 기록</h3><p>교전 상대와 전투 이력을 확인하고, 여러 상대가 등장한 교전을 한눈에 정리합니다.</p></article>
-        <article class="card"><div class="card-ico">◈</div><h3>실시간 상대 장비 정보조회</h3><p>PvP 교전 상대의 무기·방어구·장신구 등 장비 구성을 확인합니다. 정보 제공 상태에 따라 지연될 수 있습니다. <a class="tool-link" href="equipment.html">장비조회 기능 자세히 보기 ↗</a></p></article>
-        <article class="card"><div class="card-ico">▥</div><h3>RP · 어비스 통계</h3><p>1시간·오늘 RP 추이와 주간 어비스 포인트 등 주요 정보를 확인할 수 있습니다.</p></article>
-      </div>
-    </div>
-  </section>
-  <section id="webtools" class="section">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker">WEB TOOLS · LIVE</div><h2>홈페이지에서 바로 사용하세요</h2><p class="sub">설치 없이 어비스 일정 확인과 문의·건의를 이용할 수 있습니다.</p></div></div>
-      <div class="feature-grid webtool-grid">
-        <article class="card"><div class="card-ico">⏱</div><h3>어비스 일정·매칭표</h3><p>서버별 어비스 매칭과 점령전 시각, 카이라·아그로 등 이벤트 카운트다운을 확인합니다.</p><p style="margin-top:15px"><a class="tool-link" href="schedule.html">서버 일정 확인 ↗</a></p></article>
-        
-        <article class="card"><div class="card-ico">✎</div><h3>오류 신고·기능 제안</h3><p>프로그램 오류, 새 기능 요청, 매칭·시간표 정정 제보를 로그인 없이 익명으로 접수합니다.</p><p style="margin-top:15px"><a class="tool-link" href="feedback.html">제보 작성 ↗</a></p></article>
-      </div>
-    </div>
-  </section>
-  <section id="download" class="section">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker">DOWNLOAD</div><h2>쭝터기 다운로드</h2><p class="sub">공식 GitHub Releases에 게시된 파일을 제공합니다.</p></div></div>
-      <div class="download-panel">
-        <div><div class="version" id="latest-version">LATEST · v0.9.147</div><h3>쭝터기 · Windows</h3><p id="latest-detail">최신 공개 배포 정보를 불러오고 있습니다.</p></div>
-        <div class="download-side"><a class="btn btn-primary" id="download-link" href="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.147/Jjungteogi.exe" rel="noopener noreferrer">↓ 다운로드</a><small id="download-size">GitHub 공식 릴리스</small></div>
-      </div>
-    </div>
-  </section>
-  <section id="updates" class="section">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker">RELEASE NOTES</div><h2>업데이트 내역</h2><p class="sub">공개 GitHub 릴리스 목록에서 자동으로 불러옵니다.</p></div><a class="link" href="https://github.com/sunwoqdno/jjungteogi-updates/releases" target="_blank" rel="noopener noreferrer">전체 버전 보기 ↗</a></div>
-      <div class="changelog" id="release-list" aria-live="polite"><div class="release"><div><strong>릴리스 정보를 불러오는 중입니다.</strong><small>잠시 후 목록이 표시됩니다.</small></div></div></div>
-    </div>
-  </section>
-  <section id="gamepatch" class="section" data-patch-date="2026-12-09" data-update-notice-date="2026-12-09">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker">AION2 · KR PATCH</div><h2>12월 9일 정기 패치 핵심 변경</h2><p class="sub">한국 서버 · 어비스와 PvP 위주로 정리</p></div><a class="link" href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b181c7e2882fec9dc91af86" target="_blank" rel="noopener noreferrer">공식 패치노트 ↗</a></div>
-      <div class="notice-grid">
-        <article class="notice"><span class="tag">어비스</span><br><strong>서버 리매칭 적용</strong><p>매칭이 바뀌면서 아티팩트 점령 상태와 어비스 회랑이 초기화됐습니다. 점령전과 수호신장 일정은 매칭 그룹별로 확인할 수 있습니다.</p></article>
-        <article class="notice"><span class="tag">직업 밸런스</span><br><strong>검성·권성·궁성·마도성 조정</strong><p>검성의 타박상 유지 시간이 늘었고, 권성의 일부 스킬 PvE 피해와 지면 강타 흡혈이 올랐습니다. 궁성의 은신·보호막이 조정됐으며, 마도성의 빙결 폭발 PvP 피해가 15% 올랐습니다.</p></article>
-        <article class="notice"><span class="tag">직업 연출</span><br><strong>수호성과 살성 효과 조정</strong><p>수호성은 심판의 연속 타격 효과 시간이 조정됐습니다. 살성은 문양 효과가 캐릭터에 표시되고 소리가 줄었습니다.</p></article>
-      </div>
-      <p style="color:#8fa5be;font-size:12px;line-height:1.8;margin-top:12px">오후 임시점검에서 마도성 화기 버프가 빠른 스킬 연계 중 간헐적으로 풀리던 오류도 수정됐습니다. <a class="tool-link" href="https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b18e7582882fec9dc91afef" target="_blank" rel="noopener noreferrer">임시점검 공식 공지 ↗</a><br>PvP 막기와 전투 HUD 조정은 다음 업데이트 예고이며, 이번에는 적용되지 않았습니다. · <a class="tool-link" href="https://aion2.plaync.com/ko-kr/board/update/list" target="_blank" rel="noopener noreferrer">공식 업데이트 전체 ↗</a></p>
-    </div>
-  </section>
-  <section id="notice" class="section">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker">NOTICE</div><h2>운영 안내</h2><p class="sub">공식 소식과 이용 시 참고사항입니다.</p></div></div>
-      <div class="notice-grid">
-        <article class="notice"><span class="tag">공지</span><br><strong>프로그램은 무료로 제공됩니다</strong><p>이 홈페이지는 공식 다운로드와 업데이트 내역을 안내합니다. 결제나 별도의 유료 계정 생성은 요구하지 않습니다.</p></article>
-        <article class="notice"><span class="tag">안내</span><br><strong>게임 데이터 변동 안내</strong><p>게임 패치나 서버 상태에 따라 장비 조회, 전투 기록, 일정 정보의 동작 및 정확도가 달라질 수 있습니다.</p></article>
-      </div>
-    </div>
-  </section>
-  <section id="coming" class="section">
-    <div class="container">
-      <div class="info-box"><div class="info-icon">◇</div><div><h3>추가 기능 준비 중</h3><p>서버별 개인화 허브와 쿠폰·패치 비교·달력 등 추가 기능은 정확도와 사용성을 개선한 뒤 공개할 예정입니다. 프로그램과 개인 PvP 기록의 자동 동기화, 공개 통계, 상대 장비 검색은 데이터 정확도와 개인정보 보호를 검증한 뒤에만 추가합니다. 관리자 통계는 공개하지 않습니다.</p></div></div>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="container footer-inner">
-    <div><div class="logo" style="font-size:17px;gap:8px"><img class="jjung-brand-icon" src="jjungteogi-j.svg" width="36" height="36" alt="" aria-hidden="true">쭝터기</div><p>비공식 아이온2 PvP 유틸리티 · 게임 운영사와 무관한 독립 프로젝트</p><p>© 2026 Jjungteogi.</p></div>
-    <div class="footer-links"><a href="equipment.html">실시간 장비조회</a><a href="download.html">최신 버전 다운로드</a><a href="schedule.html">어비스 일정</a><a href="ranking.html">PvP 랭킹</a><a href="feedback.html">문의</a><a href="privacy.html">개인정보 안내</a><a href="https://github.com/sunwoqdno/jjungteogi-updates" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/sunwoqdno/jjungteogi-updates/releases" target="_blank" rel="noopener noreferrer">Releases</a><a href="#top">맨 위로 ↑</a></div>
-  </div>
-</footer>
-<script>
-(function(){
-  "use strict";
-  var owner="sunwoqdno", repo="jjungteogi-updates";
-  var api="https://api.github.com/repos/"+owner+"/"+repo+"/releases?per_page=10";
-  var defaultUrl="https://github.com/"+owner+"/"+repo+"/releases";
-   var officialExe="https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.147/Jjungteogi.exe";
-  function el(id){return document.getElementById(id);}
-  function humanBytes(num){if(typeof num!=="number"||num<=0)return "GitHub 공식 릴리스";return (num/1048576).toFixed(1)+" MB";}
-  function fmtDate(s){var d=new Date(s);return isNaN(d.valueOf())?"공개일 미확인":new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Asia/Seoul"}).format(d);}
-  function text(tag,cls,value){var node=document.createElement(tag);if(cls)node.className=cls;node.textContent=value;return node;}
-  function render(data){
-    var all=data.filter(function(r){return r&&!r.draft&&r.tag_name;}).sort(function(a,b){return new Date(b.published_at||b.created_at)-new Date(a.published_at||a.created_at);});
-    var latest=all[0];
-    if(!latest)throw Error("릴리스가 없습니다");
-    var binary=(latest.assets||[]).find(function(a){return /\.exe$/i.test(a.name||"");});
-    var link=binary&&binary.browser_download_url?binary.browser_download_url:(latest.html_url||defaultUrl);
-    el("latest-version").textContent="LATEST · "+(latest.tag_name||"");
-    el("latest-detail").textContent="공개일 "+fmtDate(latest.published_at||latest.created_at)+" · 최신 업데이트";
-    el("download-link").href=link;
-    el("hero-download").href=link;
-    el("download-size").textContent=binary?humanBytes(binary.size):"릴리스 페이지에서 파일 확인";
-    var list=el("release-list");list.replaceChildren();
-    all.slice(0,6).forEach(function(r){
-      var row=text("article","release","");
-      var info=document.createElement("div");info.appendChild(text("strong","",r.tag_name));
-      info.appendChild(text("small","",fmtDate(r.published_at||r.created_at)+(r.body?" · 상세 내용은 GitHub에서 확인하세요":"")));
-      var a=text("a","","변경 내역 ↗");a.href=r.html_url||defaultUrl;a.target="_blank";a.rel="noopener noreferrer";
-      row.appendChild(info);row.appendChild(a);list.appendChild(row);
-    });
-  }
-  function fail(){
-    el("latest-version").textContent="GitHub Releases";
-    el("latest-detail").textContent="자동 조회가 지연되고 있습니다. 릴리스 페이지에서 최신 버전을 확인하세요.";
-    el("download-link").href=officialExe;el("hero-download").href=officialExe;
-    el("download-size").textContent="릴리스 페이지에서 직접 확인";
-    var list=el("release-list");list.replaceChildren();
-    var row=text("div","release","");var box=document.createElement("div");box.appendChild(text("strong","","현재 업데이트 목록을 불러올 수 없습니다."));box.appendChild(text("small","","GitHub 공식 릴리스 페이지에서 확인하세요."));
-    var a=text("a","","버전 보기 ↗");a.href=defaultUrl;a.target="_blank";a.rel="noopener noreferrer";row.append(box,a);list.append(row);
-  }
-  try{
-    var cached=window.sessionStorage.getItem("jjung-releases-v0.9.147");
-    if(cached){var value=JSON.parse(cached);if(Date.now()-value.time<600000){render(value.data);return;}}
-  }catch(e){}
-  fetch(api,{headers:{"Accept":"application/vnd.github+json"}})
-    .then(function(resp){if(!resp.ok)throw Error("GitHub API "+resp.status);return resp.json();})
-    .then(function(data){if(!Array.isArray(data))throw Error("Invalid data");render(data);try{window.sessionStorage.setItem("jjung-releases-v0.9.147",JSON.stringify({time:Date.now(),data:data}));}catch(e){}})
-    .catch(fail);
-})();
-</script>
-  <script src="page-opens.js?v=1" defer></script>
-</body>
-</html>
+    <label>제목<input id="feedbackSubject" name="title" minlength="4" maxlength="100" required placeholder="예: 장비조회 화면의 글씨가 잘려요"></label>
+    <label>상세 내용<textarea id="feedbackDetails" name="message" minlength="10" maxlength="3000" required rows="7" aria-describedby="feedbackCount" placeholder="어떤 화면에서 무엇을 했고, 어떤 문제가 발생했는지 적어주세요."></textarea></label>
+    <div class="feedback-count sub" id="feedbackCount">0 / 3,000자</div>
+    <div class="feedback-trap" aria-hidden="true"><label>웹사이트<input id="feedbackWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="feedback-actions"><button type="submit" id="sendFeedback" disabled>문의 접수하기</button><p id="feedbackStatus" role="status" aria-live="polite"></p></div>
+    <p id="feedbackPrivacy" class="sub">입력한 내용은 이 홈페이지의 운영자 전용 문의함에 저장되며 공개되지 않습니다. 비밀번호나 인증번호, 타인의 개인정보는 적지 마세요.</p>
+    <noscript><p class="sub">접수하려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+   </form>
+  </article>
+  <aside class="panel feedback-guide" aria-labelledby="feedbackGuideTitle">
+   <h2 id="feedbackGuideTitle">이렇게 적어주시면 확인이 빨라요</h2>
+   <dl><div><dt>프로그램 오류</dt><dd>앱 버전, 문제가 난 화면, 다시 발생하는 순서를 적어주세요. 화면 문제라면 해상도나 Windows 배율도 도움이 됩니다.</dd></div>
+   <div><dt>일정·정보 정정</dt><dd>서버 이름과 실제 발생 시각, 참고할 공식 공지 링크를 함께 남겨주세요.</dd></div>
+   <div><dt>기능 건의</dt><dd>어떤 기능이 필요하고 언제 쓰는지 남겨주세요.</dd></div></dl>
+   <p class="sub">첨부파일과 개별 답장은 지원하지 않습니다.</p>
+  </aside>
+ </div>
+</section>
+<section id="login-required" class="page hidden" aria-labelledby="loginRequiredTitle"><div class="panel"><h1 id="loginRequiredTitle">로그인이 필요합니다</h1><p>쭝터기 앱을 설치하고 홈페이지에서 로그인하면 내용이 보입니다.</p><button type="button" class="primary" id="loginRequiredAction">로그인</button></div></section>
+<section id="character" class="page hidden" data-member-only>
+<div class="hero character-hero"><div class="character-identity"><div class="portrait"><img alt="" hidden><span aria-hidden="true" class="link-placeholder">○</span></div><div><span class="eyebrow">MY CHARACTER</span><div class="self-name"><img class="self-job" data-self-job alt="" hidden><h1>내 캐릭터</h1></div><p>캐릭터 정보 확인 중</p><span class="pill self-auth" data-self-auth>앱 연결 확인 중</span></div></div></div>
+<article id="appContext" class="notice app-context" role="status"><p>쭝터기에서 인식한 캐릭터와 교전 기록을 확인합니다.</p><button id="appServerSchedule" data-page="schedule" hidden>이 캐릭터의 어비스 일정</button><button id="appDisconnect" type="button" hidden>연결 해제</button></article>
+<div id="myCharacterSummary" class="character-summary-grid" hidden>
+ <article class="panel character-summary-card"><h2 id="myCharTodayHeading">오늘 전적</h2><dl id="myCharToday" class="character-stats" data-my-summary-body></dl></article>
+ <article class="panel character-summary-card"><h2>누적 전적</h2><dl id="myCharTotal" class="character-stats" data-my-summary-body></dl><p class="sub" id="myCharTotalHint"></p></article>
+ <article class="panel character-summary-card"><h2>최근 7일 1:1 승률</h2><p class="character-win-rate" id="myCharWinRate" data-my-summary-body></p><p class="sub" id="myCharDuelHint"></p></article>
+ <article class="panel character-recent-card"><div class="section-title"><h2>최근 교전</h2><button data-page="combat" type="button">교전 기록 보기</button></div><ul id="myCharRecent" class="character-recent-list" data-my-summary-body></ul></article>
+</div>
+</section>
+<section id="schedule" class="page hidden"><div class="hero"><div><span class="eyebrow">ABYSS SCHEDULE</span><h1>전 서버 어비스 일정</h1><p>공식 서버 매칭과 이벤트 일정을 확인합니다.</p></div></div><div class="grid abyss-split-grid"><article class="panel span6 abyss-selected-panel"><div class="section-title"><h2>선택 서버 일정</h2><div class="abyss-selected-controls"><span id="groupPill" class="pill"></span><select id="serverSelect" aria-label="서버 선택"></select></div></div><div id="match" class="big"></div><div id="events" class="list" style="margin-top:18px"></div><div class="calendar-tools"><button id="downloadCalendar" type="button">어비스 일정 캘린더 저장</button><span class="sub" id="calendarStatus">선택 서버 · 공식 확인 일정 · 최대 7일</span></div></article><article class="panel span6 abyss-match-panel" aria-labelledby="abyssMatchTitle"><div class="section-title"><h2 id="abyssMatchTitle">서버 매칭표 및 아티팩트 현황</h2><a href="https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b17e588321f23071b285bb7" target="_blank" rel="noopener" class="sub">공식 매칭 공지 ↗</a></div><p class="sub" id="matchBoardNote" hidden></p><div id="matches" class="scroll abyss-match-scroll" tabindex="0" role="region" aria-labelledby="abyssMatchTitle"></div></article></div></section>
+<section id="ranking" class="page hidden"><div class="hero"><div><span class="eyebrow">PVP LEADERBOARD</span><h1>RP랭킹</h1><p>처치·어시스트와 획득 RP를 함께 확인합니다.</p></div><a class="tile" href="https://sunwoqdno.github.io/jjungteogi-updates/ranking.html" target="_blank">전체 랭킹 보기 ↗</a></div><div class="grid"><article class="panel span12"><div class="section-title"><h2>TOP 50</h2><div class="chips" id="periods"><button data-period="rp-today">오늘</button><button data-period="rp-week" class="active">주간</button><button data-period="rp-month">월간</button></div></div><div class="filters"><input id="search" placeholder="캐릭터 검색" aria-label="캐릭터 검색"><select id="rankServer" aria-label="서버 필터"></select><select id="rankJob" aria-label="직업 필터"></select></div><div id="rankPodium" class="podium"></div><div class="scroll" id="rankTable"></div><p class="sub">매일 05:00 기준 · 이름 일부 비공개 사용자 보호 · 실제 게임 공식 순위와는 별도</p></article></div></section>
+<section id="tools" class="page hidden"><div class="hero"><div><span class="eyebrow">ABYSS CALCULATORS</span><h1>어비스 계산기</h1><p>간단한 입력으로 필요한 비용과 거래소 실수령액을 비교합니다.</p></div></div><div class="grid"><article class="panel span6"><h2>판매계산기</h2><div class="filters"><label>서버 판매가 (만 키나)<br><input id="priceA" type="number" min="0" placeholder="1000"></label><label>월드 판매가 (만 키나)<br><input id="priceB" type="number" min="0" placeholder="1200"></label></div><div class="event"><span>서버 실수령액 · 10%</span><b id="netA">—</b></div><div class="event"><span>월드 실수령액 · 20%</span><b id="netB">—</b></div><div class="line"></div><div class="big teal" id="winner">판매가를 입력하세요</div></article><article class="panel span6"><h2>진친위 백금계산기</h2><div class="filters"><label>필요 백금훈장<br><input id="need" type="number" min="0" placeholder="830"></label><label>보유 백금훈장<br><input id="owned" type="number" min="0" placeholder="0"></label><label>상자 가격 (만 키나)<br><input id="box" type="number" min="0" placeholder="1400"></label></div><div class="event"><span>부족 백금</span><b id="deficit">—</b></div><div class="event"><span>예상 상자 수 · 평균 1.7개</span><b id="boxes">—</b></div><div class="line"></div><div class="big gold" id="cost">—</div><p class="sub">확률 1개 50% · 2개 30% · 3개 20% 기준 기대값</p></article></div></section>
+<section aria-labelledby="intelHeading" id="intel" class="page hidden"><div class="hero"><div><span class="eyebrow">INTELLIGENCE LAB</span><h1 id="intelHeading">어비스 전황 분석</h1><p>공식 일정과 쭝터기 관측 표본을 구분해서 확인합니다.</p></div><span class="pill">전황 정보</span></div><div class="intel-cards" id="integrationIntel" hidden></div><form class="intel-controls"><label for="intelServer">내 서버<select id="intelServer" name="server"></select></label><label for="intelPeriod">랭킹 표본 기간<select id="intelPeriod" name="period"><option value="rp-today">오늘</option><option value="rp-week" selected>이번 주</option><option value="rp-month">이번 달</option></select></label></form><p class="intel-sr" role="status" id="intelAnnouncement"></p><div class="intel-cards" id="publicIntelCards"></div></section><section id="patch" class="page hidden"><div class="hero"><div><span class="eyebrow">PATCH NOTES</span><h1>직업패치 및 공지</h1><p>직업별 최신 공식 패치와 이전 밸런스 정보를 확인하는 공간입니다.</p></div></div><div class="grid"><article class="panel span12"><h2>직업 선택</h2><div id="jobs" class="chips" style="margin:16px 0"></div><p class="sub" id="patchFeedStatus">직업패치 갱신 확인 중</p><div class="notice" id="jobNotice">직업을 선택하세요.</div><a class="tile" href="https://aion2.plaync.com/ko-kr/board/update/list" target="_blank" rel="noopener noreferrer">공식 업데이트 목록 ↗</a></article></div></section>
+<div class="footer"><span>쭝터기 · 아이온2 전황 정보</span><span>AION 2 © NCSOFT · 데이터 출처는 각 화면 표시</span></div></main>
+<dialog id="appSignin" class="signin-dialog" aria-labelledby="appSigninTitle" aria-describedby="appSigninIntro">
+ <div class="signin-top"><div><span class="eyebrow">JJUNGTEOGI CONNECT</span><h2 id="appSigninTitle">쭝터기 간편 로그인</h2></div><form method="dialog"><button class="signin-close" type="submit" aria-label="로그인 안내 닫기">닫기</button></form></div>
+ <p id="appSigninIntro">쭝터기 앱을 실행한 상태에서 홈페이지 로그인을 누르면 간편하게 로그인할 수 있습니다.</p>
+ <ol class="signin-steps" aria-label="간편 로그인 순서">
+  <li><span class="signin-step-index" aria-hidden="true">01</span><span>홈페이지 로그인</span><small data-step-label></small></li>
+  <li><span class="signin-step-index" aria-hidden="true">02</span><span>쭝터기 앱 인증</span><small data-step-label></small></li>
+  <li><span class="signin-step-index" aria-hidden="true">03</span><span>홈페이지 로그인 완료</span><small data-step-label></small></li>
+ </ol>
+ <details id="pcPermissionHelp" class="signin-permission">
+  <summary>브라우저 알림이 뜨면 ‘허용’을 누르세요.</summary>
+  <p>주소 표시줄 근처에 이 기기의 앱 또는 로컬 네트워크에 연결할지 묻는 알림이 뜹니다. 이미 허용했다면 알림이 다시 뜨지 않을 수 있습니다.</p>
+  <a href="https://developer.chrome.com/static/blog/local-network-access/image/example.png" target="_blank" rel="noopener noreferrer">Chrome 실제 팝업 캡처 보기</a>
+  <small>브라우저와 버전에 따라 알림 모양과 문구가 다릅니다.</small>
+ </details>
+ <p id="appSigninState" class="signin-state" role="status"></p>
+ <p class="signin-scope">게임 비밀번호를 입력하거나 보내지 않습니다.</p>
+ <div class="signin-actions"><button id="retryAppSignin" type="button" class="active" hidden>다시 시도</button></div>
+</dialog>
+<script src="ranks.js?v=05822f3616c9"></script><script src="schedule.js?v=f7a1a6c118f4"></script><script>
+const $=id=>document.getElementById(id), jobs={'검성':'gladiator','수호성':'templar','살성':'assassin','궁성':'ranger','마도성':'sorcerer','정령성':'elementalist','치유성':'cleric','호법성':'chanter','권성':'fighter'}, shapes={gladiator:'M4 20L17 7 15 3 21 3 21 9 17 7M3 15l6 6',templar:'M12 3L21 6v7c0 5-9 9-9 9s-9-4-9-9V6zM12 8v9M8 12h8',assassin:'M4 20L20 4 16 4 20 8M3 15l6 6M4 4l16 16',ranger:'M5 3Q22 12 5 21L11 12zM3 12h18l-4-4m4 4-4 4',sorcerer:'M12 2l2 7 7 3-7 2-2 8-2-8-7-2 7-3z',elementalist:'M12 2c7 6 9 10 5 15s-13 3-12-4c1-4 4-5 7-11zM12 11c3 3 4 7 0 9-4-2-3-6 0-9z',cleric:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',chanter:'M12 3v18M6 8l6-5 6 5M5 14l7 7 7-7',fighter:'M5 10V7a2 2 0 014 0v3-5a2 2 0 014 0v5-3a2 2 0 014 0v3-1a2 2 0 014 0v6l-5 6H9l-6-8z'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>';const job=j=>'<span class="job">'+(jobs[j]?'<img src="icons/'+jobs[j]+'.png" alt="" loading="lazy">':'')+esc(j||'미확인')+'</span>';const fmt=n=>Number(n||0).toLocaleString('ko-KR');let homeMode='guest';
+function page(route){
+ const homeRoute=route==='home'||route==='home-login'||!route;
+ const member=document.body.dataset.testMember==='1';
+ const restricted=['home-login','character','combat','intel'].includes(route);
+ homeMode=member?'member':'guest';
+ document.body.dataset.homeMode=homeMode;
+ let p=!member&&restricted?'login-required':homeRoute?'home':route==='combat'?'intel':route;
+ document.body.dataset.activePage=member&&route==='combat'?'combat':p;
+ $('intelHeading').textContent=member&&route==='combat'?'교전 기록':'어비스 전황 분석';
+ if(!$(p)?.classList.contains('page')||(p==='login-required'&&!restricted))p='home';
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==p));
+ const selected=p==='home'?'home':restricted?route:p;
+ document.querySelectorAll('nav button').forEach(x=>{const active=x.dataset.page===selected;x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});
+ $('navInfoTrigger').toggleAttribute('data-section-current',['patch','tools'].includes(selected));
+ return p;
+} 
+const resetPageScroll=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+document.querySelector('.skip-main').addEventListener('click',e=>{e.preventDefault();$('mainContent').focus();});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-page]');if(!b)return;
+ const route=b.dataset.page,hash='#'+route,oldURL=location.href;
+ if(location.hash!==hash){
+  history.pushState(null,'',hash);
+  window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}));
+ }else page(route);
+ const visible=document.querySelector('.page:not(.hidden)');
+ visible?.querySelector('h1')?.focus({preventScroll:true});
+ resetPageScroll();
+});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#mainContent'){page(location.hash.slice(1));resetPageScroll();}});
+window.addEventListener('pageshow',()=>{if(location.hash!=='#mainContent')resetPageScroll();});
+document.querySelectorAll('.page h1').forEach(h=>h.tabIndex=-1);
+page(location.hash.slice(1));resetPageScroll();
+const clockFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});function updateClock(){$('clock').textContent=clockFormat.format(new Date());}updateClock();setInterval(updateClock,1000);
+function matchPairLine(a,b){
+ return '<span class="schedule-pair"><span class="pair-arm pair-arm-left"><strong>'+esc(a)+'</strong><span class="pair-ray" aria-hidden="true"></span></span><span class="match-artifact game-artifact game-artifact-gold" aria-hidden="true"></span><span class="pair-arm pair-arm-right"><span class="pair-ray" aria-hidden="true"></span><strong>'+esc(b)+'</strong></span></span>';
+}
+function rankIcon(i){return '<svg class="rank-emblem" viewBox="0 0 48 48" aria-hidden="true">'+(i===0?'<path d="M5 13l10 9 9-16 9 16 10-9-5 24H10Z" fill="currentColor"/><path d="M11 41h26" stroke="currentColor" stroke-width="3"/>':'<path d="M12 2h9l6 16-8 4zM27 2h9L29 22l-8-4z" fill="currentColor" opacity=".65"/><circle cx="24" cy="29" r="15" fill="currentColor"/><circle cx="24" cy="29" r="11" fill="#17171b" stroke="currentColor" stroke-width="2"/><path d="M24 24l5 5-5 5-5-5z" fill="currentColor" opacity=".9"/>')+'</svg>'}
+const rows=p=>RANKS.find(x=>x.p===p)?.data.rows||[];function podium(el,r){el.innerHTML=r.length?r.slice(0,3).map((x,i)=>'<div class="medal has-profile"><div class="profile-fallback"><span>'+(/[*＊]/.test(x.display_name)?'PRIVACY':'프로필 미연동')+'</span></div><div class="rank">'+rankIcon(i)+'<span>0'+(i+1)+'</span>'+'</div><b>'+esc(x.display_name)+'</b><div class="sub podium-meta">'+job(x.job)+'<span class="podium-meta-dot" aria-hidden="true"> · </span><span class="podium-realm">'+esc(x.server)+'</span></div><strong>'+fmt(x.score)+'</strong><span class="sub">획득 RP</span></div>').join(''):'<div class="empty" style="grid-column:span 3">아직 집계된 기록이 없습니다.</div>'}podium($('homePodium'),rows('rp-week'));let period='rp-week';let servers=SCHEDULE.matching.groups.flatMap(g=>[g.west,g.east]).sort((a,b)=>a.localeCompare(b,'ko'));const options=(a,all)=>[all,...a].map(x=>'<option>'+esc(x)+'</option>').join('');$('rankServer').innerHTML=options(servers,'전체 서버');$('rankJob').innerHTML=options(Object.keys(jobs),'전체 직업');function rank(){let base=rows(period);podium($('rankPodium'),base);let r=base.filter(x=>($('rankServer').value==='전체 서버'||x.server===$('rankServer').value)&&($('rankJob').value==='전체 직업'||x.job===$('rankJob').value)&&String(x.display_name).includes($('search').value));$('rankTable').innerHTML=r.length?'<table><colgroup><col class="rank-place"><col class="rank-character"><col class="rank-job"><col class="rank-server"><col class="rank-count" span="2"><col class="rank-score"></colgroup><thead><tr><th>순위</th><th>캐릭터</th><th>직업</th><th>서버</th><th>처치</th><th>어시스트</th><th style="text-align:right">획득 RP</th></tr></thead><tbody>'+r.map(x=>'<tr><td>'+x.rank+'</td><td>'+esc(x.display_name)+'</td><td>'+job(x.job)+'</td><td>'+esc(x.server)+'</td><td>'+(Number.isSafeInteger(x.kills)?fmt(x.kills):'미확인')+'</td><td>'+(Number.isSafeInteger(x.assists)?fmt(x.assists):'미확인')+'</td><td>'+fmt(x.score)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">조건에 맞는 랭킹이 없습니다.</div>'}document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{period=b.dataset.period;document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));rank()});['search','rankJob','rankServer'].forEach(id=>$(id).addEventListener('input',rank));rank();
+$('serverSelect').innerHTML=options(servers,'서버 선택');$('serverSelect').value='네자칸';const eventArt=new Set(['artifact','nahma','kaira','agro','rift','outland']);function eventIcon(id){if(['artifact','outland','rift'].includes(id))return '<span class="event-art game-artifact game-artifact-gold" aria-hidden="true"></span>';if(['kaira','nahma','agro'].includes(id))return '<img class="event-art event-art-game-boss" src="/jjungteogi-updates/icons/boss/'+id+'.webp" width="40" height="40" alt="">';const icon=eventArt.has(id)?id:'outland';return '<img class="event-art event-art-'+icon+'" src="/jjungteogi-updates/icons/events/'+icon+'.svg" width="40" height="40" alt="">';}function schedule(){let g=SCHEDULE.matching.groups.find(g=>[g.west,g.east].includes($('serverSelect').value));if(!g){$('match').textContent='서버를 선택하세요';$('events').textContent='';$('groupPill').textContent='미선택';return}let label=['A','B','C'][g.slot-1];$('groupPill').textContent=label+'그룹';$('match').innerHTML=matchPairLine(g.west,g.east);$('events').innerHTML=SCHEDULE.events.filter(e=>!e.untilExclusive).map(e=>'<div class="event"><div class="event-info">'+eventIcon(e.id)+'<div class="event-copy"><b>'+esc(e.name)+'</b><div class="sub">'+esc(e.note)+'</div><b class="event-time">'+(e.groupTimes?.[g.slot-1]?[e.groupTimes[g.slot-1]]:(e.times||[])).map((t,i)=>'<span class="event-time-item">'+(i?'<span class="event-time-separator" aria-hidden="true">·</span> ':'')+esc(t)+'</span>').join(' ')+'</b></div></div></div>').join('')}$('serverSelect').onchange=schedule;schedule();
+function korean(n){n=Math.floor(n);return (n>=100000000?fmt(Math.floor(n/100000000))+'억 ':'')+(Math.floor(n%100000000/10000)?fmt(Math.floor(n%100000000/10000))+'만 ':'')+(n%10000?fmt(n%10000):n===0?'0':'')+' 키나'}function calc(){const a=Number($('priceA').value)*10000*.9,b=Number($('priceB').value)*10000*.8;$('netA').textContent=$('priceA').value?korean(a):'—';$('netB').textContent=$('priceB').value?korean(b):'—';$('winner').textContent=$('priceA').value&&$('priceB').value?(a===b?'실수령액 동일':(a>b?'서버':'월드')+' 거래소 · '+korean(Math.abs(a-b))+' 더 받음'):'판매가를 입력하세요';let d=Math.max(0,Number($('need').value)-Number($('owned').value));$('deficit').textContent=$('need').value?fmt(d):'—';$('boxes').textContent=$('need').value?fmt(Math.ceil(d/1.7)):'—';$('cost').textContent=$('need').value&&$('box').value?korean(Math.ceil(d/1.7)*Number($('box').value)*10000):'—'}['priceA','priceB','need','owned','box'].forEach(id=>$(id).oninput=calc);['jobs','homePatchJobs'].forEach(id=>{$(id).innerHTML=Object.keys(jobs).map(j=>'<button type="button" data-job="'+j+'" aria-pressed="false">'+job(j)+'</button>').join('');});
+</script><script src="live-contract.js?v=1ef04ecc1692"></script><script src="live.js?v=ea147d8569b0"></script><script src="calendar.js?v=21f57c784dfe"></script><script src="intelligence.js?v=24ecfa90bcd9"></script><script src="abyss-last-received.js?v=2ed2e7a29619"></script><script src="abyss-match-board.js?v=f580c883130f"></script><script src="patch-notes.js?v=3a8d47358f9f"></script><script src="community-posts.js?v=84c46591ed81"></script><script src="navigation-menu.js?v=62e72256eac9"></script><script src="home-motion.js?v=4f90625cb51d"></script><script src="home-aurora.js?v=b3ff131344a1"></script><script src="brand-motion.js?v=5f93d83b3eea"></script><script src="server-cup.js?v=3a06790c29a5"></script><script src="character-motion.js?v=9a9b4e00b76e"></script><script src="section-motion.js?v=96b18c8caaff"></script><script src="avatar-loader.js?v=e2cf0d2c067d"></script><script src="character-summary.js?v=2f7944d88a84"></script><script src="private-pc-link.js?v=7f840411531e"></script><script src="feedback.js?v=952b0c1d6eb5"></script></body></html>
