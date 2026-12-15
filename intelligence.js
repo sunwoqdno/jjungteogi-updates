@@ -132,8 +132,7 @@ if(typeof document==='undefined')return;
 window.JjungArtifactCycleExpiry=artifactCycleExpiry;
 window.JjungArtifactPreparationAt=artifactPreparationAt;
 const root=document.getElementById('intel');
-if(!root)return;
-const form=root.querySelector('form'), selection=form.elements.server, periods=form.elements.period, cards=root.querySelector('#publicIntelCards');
+const form=root?.querySelector('form'), selection=form?.elements.server, periods=form?.elements.period, cards=root?.querySelector('#publicIntelCards');
 let lastSchedule,lastRanks,renderedKey;
 function options(){
  const servers=[...new Set((window.SCHEDULE?.matching?.groups||[]).flatMap(g=>[g.west,g.east]))].sort((a,b)=>a.localeCompare(b,'ko'));
@@ -145,6 +144,7 @@ const report=(i,title,state,body,note)=>'<article class="panel intel-card" data-
 const pending=t=>'<p class="intel-empty">'+esc(t)+'</p>';
 const table=sides=>'<div class="intel-table" role="region" aria-label="서버별 랭킹 표본" tabindex="0"><table><thead><tr><th>서버</th><th>획득 RP</th><th>처치</th><th>어시</th><th>표본</th></tr></thead><tbody>'+sides.map(({server,stats})=>'<tr><th scope="row">'+esc(server)+'</th>'+(stats?'<td>'+fmt(stats.rp)+'</td><td>'+fmt(stats.kills)+'</td><td>'+fmt(stats.assists)+'</td><td>'+fmt(stats.count)+'</td>':'<td colspan="4">표본 3명 미만 또는 미확인</td>')+'</tr>').join('')+'</tbody></table></div>';
 function update(){
+ if(!root||!selection||!periods||!cards)return;
  if(lastSchedule!==window.SCHEDULE||!selection.options.length)options();
  lastSchedule=window.SCHEDULE;lastRanks=window.RANKS;
  const data=boardData(lastSchedule,lastRanks,selection.value,periods.value,Date.now());
@@ -168,13 +168,13 @@ function update(){
   report(8,'서버 전력 지표',hasSamples?'sample':'unknown',sides.length?'<ul class="intel-events">'+sides.map(x=>'<li><span>'+esc(x.server)+'</span><strong>'+esc(x.stats?'상위 랭킹 '+fmt(x.stats.count)+'명':'표본 미확인')+'</strong></li>').join('')+'</ul>':pending('현재 매칭 데이터 없음'),source+' / 실제 서버 인구·전력과 다릅니다.')
  ].join('');
 }
-root.addEventListener('click',event=>{
+root?.addEventListener('click',event=>{
  const b=event.target.closest('[data-intel-server]'),target=document.getElementById('serverSelect');
  if(!b||!target||![...target.options].some(o=>o.value===selection.value))return;
  target.value=selection.value;target.dispatchEvent(new Event('change'));
 });
-form.addEventListener('submit',e=>{e.preventDefault();update();});
-form.addEventListener('change',update);
+form?.addEventListener('submit',e=>{e.preventDefault();update();});
+form?.addEventListener('change',update);
 let artifactCardsKey='';
 function renderHomeArtifact(){
  const out=document.getElementById('nextArtifact');
@@ -199,8 +199,8 @@ function renderHomeArtifact(){
 }
 document.getElementById('serverSelect')?.addEventListener('change',renderHomeArtifact);
 window.addEventListener('hashchange',()=>{if(['#intel','#combat'].includes(location.hash))update();if(['','#home','#home-login'].includes(location.hash))renderHomeArtifact();});
-window.addEventListener('jjung-data-refresh',()=>{renderHomeArtifact();if(!root.classList.contains('hidden')&&!cards.contains(document.activeElement))update();});
+window.addEventListener('jjung-data-refresh',()=>{renderHomeArtifact();if(root&&!root.classList.contains('hidden')&&!cards.contains(document.activeElement))update();});
 update();renderHomeArtifact();
 setInterval(renderHomeArtifact,1000);
-setInterval(()=>{renderHomeArtifact();if(!root.classList.contains('hidden')&&!cards.contains(document.activeElement))update();},60000);
+setInterval(()=>{renderHomeArtifact();if(root&&!root.classList.contains('hidden')&&!cards.contains(document.activeElement))update();},60000);
 })();
