@@ -69,7 +69,7 @@ const display=(layer,idx,active)=>{
   const f=x.faction;
   if(!f)return '<li><span>'+e(x.name)+'</span><span class="artifact-empty-mark" aria-label="아직 정보 없음">—</span></li>';
   const mark=f==='none'?'':'<span class="game-artifact game-artifact-'+f+'" aria-hidden="true"></span>';
-  return '<li><span>'+e(x.name)+'</span><span class="artifact-owner-chip '+f+'">'+mark+factions[f]+(x.reported?'<span class="artifact-report-badge">제보</span>':x.testReceived?'<span class="artifact-report-badge">1인 테스트 수신</span>':'')+'</span></li>';
+  return '<li><span>'+e(x.name)+'</span><span class="artifact-owner-chip '+f+'">'+mark+factions[f]+(x.reported?'<span class="artifact-report-badge">제보</span>':'')+'</span></li>';
  }).join('')+'</ul>':'';
  return chips+button||'<span class="sub" aria-label="정보 없음">—</span>';
 };
