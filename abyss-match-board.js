@@ -14,7 +14,7 @@ function readStored(raw){
   return {match:{startsAtMs:x[2],endsAtMs:x[3],left:x[4],right:x[5]},rows:d.rows.slice(0,6)};
  }catch{return null;}
 }
-function matchBoard(schedule,now,{stored,lastReceived,cycleExpiry,preparation,reports,sharedOnly=false}={}){
+function matchBoard(schedule,now,{stored,lastReceived,cycleExpiry,preparation,reports,sharedOnly=false,includeTestObservation=false}={}){
  const range=matchRange(schedule?.matching);
  if(!range||!Array.isArray(schedule.matching.groups))return {rows:[],active:false};
  const active=now>=range.from&&now<range.until;
@@ -34,20 +34,22 @@ function matchBoard(schedule,now,{stored,lastReceived,cycleExpiry,preparation,re
   verified.get(key).push(r);
  }
  const rows=schedule.matching.groups.slice().sort((a,b)=>a.slot-b.slot||a.group-b.group).map(g=>{
-  const saved=new Map(), scope={startsAtMs:range.from,endsAtMs:range.until,left:g.west,right:g.east};
+  const saved=new Map(), testSaved=new Map(), scope={startsAtMs:range.from,endsAtMs:range.until,left:g.west,right:g.east};
   if(active){
    const fallback=lastReceived?.(g.west,now)||lastReceived?.(g.east,now);
    const pending=preparation?.(schedule,g.west,scope,now)??null;
    const shared={match:scope,rows:(verified.get(JSON.stringify([g.west,g.east]))||[]).slice(0,6).map(r=>({artifactId:r.id,ownerFaction:r.faction,observedAtMs:r.at}))};
-   for(const src of sharedOnly?[shared]:[fallback,stored,shared]){
+   const inputs=(sharedOnly?[shared]:[fallback,stored,shared]).map(src=>({src,target:saved}));
+   if(sharedOnly&&includeTestObservation&&fallback)inputs.push({src:fallback,target:testSaved});
+   for(const {src,target} of inputs){
     if(!pairMatch(g.west,g.east,range.from,src?.match)||!Array.isArray(src?.rows))continue;
     if(!Number.isFinite(src.match.endsAtMs)||now>=src.match.endsAtMs)continue;
     for(const x of src.rows.slice(0,6)){
      if(!Object.hasOwn(names,x?.artifactId)||!['elyos','asmodian','none'].includes(x.ownerFaction)||!Number.isSafeInteger(x.observedAtMs)||
         x.observedAtMs<range.from||x.observedAtMs>=Math.min(src.match.endsAtMs,range.until)||x.observedAtMs>now+5000||
         now>=(cycleExpiry?.(schedule,g.west,scope,x.observedAtMs)??range.until)||
-        (pending!==null&&x.observedAtMs<pending)||saved.get(x.artifactId)?.observedAtMs>=x.observedAtMs)continue;
-     saved.set(x.artifactId,x);
+        (pending!==null&&x.observedAtMs<pending)||target.get(x.artifactId)?.observedAtMs>=x.observedAtMs)continue;
+     target.set(x.artifactId,x);
     }
    }
    if(pending!==null)for(const id of Object.keys(names).map(Number))if(!saved.has(id))saved.set(id,{ownerFaction:'siege'});
@@ -55,18 +57,19 @@ function matchBoard(schedule,now,{stored,lastReceived,cycleExpiry,preparation,re
   return {group:'ABC'[g.slot-1],left:g.west,right:g.east,time:times?.[g.slot-1]||'미확인',layers:layerIds.map(ids=>ids.map(id=>{
    const faction=saved.get(id)?.ownerFaction;
    const r=active&&!faction?reportMap.get(JSON.stringify([g.west,g.east,id])):null;
-   return {id,name:names[id],faction:faction||r?.faction||null,...(r?{reported:true}:{})};
+   const verifiedTest=active&&!faction&&!r?testSaved.get(id):null;
+   return {id,name:names[id],faction:faction||r?.faction||verifiedTest?.ownerFaction||null,...(r?{reported:true}:{}),...(verifiedTest?{testReceived:true}:{})};
   }))};
  });
  return {rows,active,matchStart:range.from};
 }
 const display=(layer,idx,active)=>{
- const button=active&&layer.some(x=>!x.faction||x.reported)?'<button type="button" class="artifact-report-trigger" data-artifact-layer="'+idx+'" aria-label="'+(idx?'중층':'하층')+' 아티팩트 제보">제보</button>':'';
+ const button=active&&layer.some(x=>!x.faction||x.reported||x.testReceived)?'<button type="button" class="artifact-report-trigger" data-artifact-layer="'+idx+'" aria-label="'+(idx?'중층':'하층')+' 아티팩트 제보">제보</button>':'';
  const chips=layer.some(x=>x.faction)?'<ul class="match-artifact-chips">'+layer.map(x=>{
   const f=x.faction;
   if(!f)return '<li><span>'+e(x.name)+'</span><span class="artifact-empty-mark" aria-label="아직 정보 없음">—</span></li>';
   const mark=f==='none'?'':'<span class="game-artifact game-artifact-'+f+'" aria-hidden="true"></span>';
-  return '<li><span>'+e(x.name)+'</span><span class="artifact-owner-chip '+f+'">'+mark+factions[f]+(x.reported?'<span class="artifact-report-badge">제보</span>':'')+'</span></li>';
+  return '<li><span>'+e(x.name)+'</span><span class="artifact-owner-chip '+f+'">'+mark+factions[f]+(x.reported?'<span class="artifact-report-badge">제보</span>':x.testReceived?'<span class="artifact-report-badge">1인 테스트 수신</span>':'')+'</span></li>';
  }).join('')+'</ul>':'';
  return chips+button||'<span class="sub" aria-label="정보 없음">—</span>';
 };
@@ -93,7 +96,7 @@ dialog.addEventListener('cancel',ev=>{if(submit.disabled)ev.preventDefault();});
 let last='', current=null, reports=null, loading=false, selection=null,homeInView=false,checkedMatch=0,checkedAt=0;
 function render(){
  let stored=null;try{stored=readStored(root.localStorage.getItem('jjung-known-artifact-owners-v1'));}catch{}
- const data=matchBoard(root.SCHEDULE,Date.now(),{stored,reports,lastReceived:root.JjungArtifactLastReceived,cycleExpiry:root.JjungArtifactCycleExpiry,preparation:root.JjungArtifactPreparationAt,sharedOnly:true});
+ const data=matchBoard(root.SCHEDULE,Date.now(),{stored,reports,lastReceived:root.JjungArtifactLastReceived,cycleExpiry:root.JjungArtifactCycleExpiry,preparation:root.JjungArtifactPreparationAt,sharedOnly:true,includeTestObservation:true});
  current=data;
  const key=JSON.stringify(data);
  if(last===key)return;last=key;
