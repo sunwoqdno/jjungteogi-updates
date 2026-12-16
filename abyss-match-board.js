@@ -79,8 +79,10 @@ function tableMarkup(data,label,pairLine){
   data.rows.map((r,i)=>'<tr data-match-row="'+i+'" data-group="'+e(r.group)+'"><td><span class="match-group-pill">'+e(r.group)+'그룹</span></td><th scope="row">'+pairLine(r.left,r.right)+'</th><td>'+display(r.layers[0],0,data.active)+'</td><td>'+display(r.layers[1],1,data.active)+'</td><td class="match-board-time">'+e(r.time)+'</td></tr>').join('')+'</tbody></table>';
 }
 function homeOverview(data,pairLine){
- return data?.active&&data.rows.length?tableMarkup(data,'homeArtifactTitle',pairLine):
-  '<p class="sub home-artifact-placeholder">현재 확인된 서버 매칭이 없습니다.</p>';
+ if(!data?.rows?.length)return '<p class="sub home-artifact-placeholder">확인된 서버 매칭표가 없습니다.</p>';
+ const table=tableMarkup(data,'homeArtifactTitle',pairLine);
+ if(!data.active)return '<p class="sub home-artifact-placeholder">마지막으로 확인된 서버 매칭표입니다. 현재 점령 정보는 확인되지 않았습니다.</p>'+table;
+ return table;
 }
 if(typeof module==='object'){module.exports={matchBoard,readStored,homeOverview,tableMarkup};return;}
 const tbody=root.document.getElementById('matches'), note=root.document.getElementById('matchBoardNote');
