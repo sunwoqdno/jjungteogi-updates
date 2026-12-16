@@ -19,13 +19,15 @@ function sectionsFor(job,raw,today){
  const baseItems=candidate?.balanceSummary??candidate?.summary?.filter?.(x=>typeof x==='string'&&!/^\[(?:연출|밸런스) 변경 예정\]/.test(x));
  const base=record(candidate,baseItems);
  const local=notes[job]&&{date:confirmedDate,board:'update',article:confirmedArticle,items:notes[job],label:job==='수호성'||job==='살성'?'연출 변경':'정식 업데이트'};
- const staged=[['presentation','연출 변경'],['preview','밸런스 변경']].flatMap(([key,label])=>{
+ const staged=[['presentation','연출 변경'],['correction','오류 수정'],['preview','밸런스 변경']].flatMap(([key,label])=>{
    const raw=candidate?.[key],entry=record(raw,raw?.summary);
    if(!entry||entry.date<(local?.date||base?.date||'')||!((raw.status==='confirmed'||raw.status==='applied')&&entry.date<=today||raw.status==='planned'&&entry.date>today))return [];
    return [{...entry,label:label+(raw.status==='planned'?' 예정':''),planned:raw.status==='planned'}];
  });
  const list=[...staged];
  if(local&&(!base||base.date!==local.date)&&!staged.some(x=>x.date===local.date&&!x.planned&&x.label==='연출 변경'))list.push(local);
+ const common=record(raw?.currentCommon,raw?.currentCommon?.summary);
+ if(common&&common.date<=today)list.push({...common,label:'전 직업 공통'});
  if(base)list.push({...base,label:'마지막 밸런스'});
  return list.sort((a,b)=>b.date.localeCompare(a.date));
 }
