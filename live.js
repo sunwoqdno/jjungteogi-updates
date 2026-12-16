@@ -1,8 +1,8 @@
 /* Only public read endpoints; owner preview character snapshot stays private. */
 (() => {
  const origin='https://sunwoqdno.github.io/jjungteogi-updates';
- const endpoint='https://tqhrhrkkucdnrvotmdea.supabase.co/functions/v1/jjung-rank-beta';
- let rankInFlight=false,rankPending=false,scheduleInFlight=false;const rankChecked=new Map();
+ const rankSnapshot=origin+'/ranks.js';
+ let rankInFlight=false,scheduleInFlight=false,rankChecked=-Infinity;
  const scheduleUI=()=>{
  const old=$('serverSelect').value, rs=$('rankServer').value;
  servers=[...new Set(SCHEDULE.matching.groups.flatMap(g=>[g.west,g.east]))].sort((a,b)=>a.localeCompare(b,'ko'));
@@ -18,28 +18,50 @@
    window.dispatchEvent(new Event('jjung-data-refresh'));
   }catch{scheduleUI();}finally{scheduleInFlight=false;}
  }
+ const rankPeriods=['rp-today','rp-week','rp-month'];
+ function renderRankStatus(){
+  for(const [id,p] of [['homePodium','rp-week'],['rankPodium',period]]){
+   const podiumNode=$(id);if(!podiumNode)continue;
+   let status=$(id+'SnapshotStamp');
+   if(!status){status=document.createElement('p');status.id=id+'SnapshotStamp';status.className='sub';podiumNode.after(status);}
+   const t=Date.parse(RANKS.find(x=>x.p===p)?.data?.updated_at);
+   status.textContent=Number.isFinite(t)?'집계 기준 '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t):'집계 기준 미확인';
+  }
+ }
+ function parseRankSnapshot(text){
+  const match=/^\s*window\.RANKS\s*=\s*(\[[\s\S]*\])\s*;?\s*$/.exec(text);
+  if(!match||text.length>100000)throw Error('rank snapshot format');
+  const feed=JSON.parse(match[1]);
+  if(feed.length!==3||new Set(feed.map(x=>x?.p)).size!==3||!rankPeriods.every(p=>feed.some(x=>x?.p===p)))throw Error('rank snapshot periods');
+  return feed.map(({p,data})=>{
+   if(!data||!Number.isFinite(Date.parse(data.updated_at))||!Array.isArray(data.rows)||data.rows.length>50)throw Error('rank snapshot shape');
+   const seen=new Set();
+   for(const x of data.rows){
+    if(!x||!Number.isSafeInteger(x.rank)||x.rank<1||x.rank>50||seen.has(x.rank)||!Number.isSafeInteger(x.score)||x.score<0||
+       typeof x.display_name!=='string'||typeof x.server!=='string')throw Error('rank snapshot row');
+    seen.add(x.rank);
+   }
+   return {p,data:{...data,rows:[...data.rows].sort((a,b)=>a.rank-b.rank)}};
+  });
+ }
  async function pullRanks(){
-  if(document.hidden)return;
-  const current=document.querySelector('.page:not(.hidden)')?.id||'home',now=Date.now();
-  const targets=JjungLiveContract.rankTargets(current,period).filter(p=>now-(rankChecked.get(p)||0)>=55000);
-  if(!targets.length)return;
-  if(rankInFlight){rankPending=true;return;}rankInFlight=true;
-  for(const p of targets)rankChecked.set(p,now);
+  if(document.hidden||rankInFlight)return;
+  const current=document.querySelector('.page:not(.hidden)')?.id||'home';
+  if(!JjungLiveContract.rankTargets(current,period).length)return;
+  if(Date.now()-rankChecked<300000)return;
+  rankChecked=Date.now();rankInFlight=true;
   try{
-   const results=await Promise.allSettled(targets.map(async p=>{
-    const r=await fetch(endpoint+'?period='+p,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();
-    const d=await r.json();if(!Array.isArray(d.rows))throw Error();
-    d.rows=d.rows.filter(x=>Number.isSafeInteger(x.rank)&&x.rank>=1&&x.rank<=50&&Number.isSafeInteger(x.score)&&x.score>=0&&typeof x.display_name==='string'&&typeof x.server==='string').sort((a,b)=>a.rank-b.rank).slice(0,50);
-    return {p,data:d};
-   }));
-   window.RANKS=JjungLiveContract.individuallyMerge(RANKS,results.filter(x=>x.status==='fulfilled').map(x=>x.value),targets);
-   podium($('homePodium'),rows('rp-week'));rank();window.dispatchEvent(new Event('jjung-data-refresh'));
-  }finally{rankInFlight=false;if(rankPending){rankPending=false;void pullRanks();}}
+   const r=await fetch(rankSnapshot,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(8000)});
+   if(!r.ok)throw Error('rank snapshot fetch');
+   const snapshot=parseRankSnapshot(await r.text());
+   window.RANKS=JjungLiveContract.individuallyMerge(RANKS,snapshot,rankPeriods);
+   podium($('homePodium'),rows('rp-week'));rank();renderRankStatus();window.dispatchEvent(new Event('jjung-data-refresh'));
+  }catch{renderRankStatus();}finally{rankInFlight=false;}
  }
  const serverInput=$('serverSelect');
  try{const saved=localStorage.getItem('jjung-server-pref');if(servers.includes(saved))serverInput.value=saved;}catch{}
  serverInput.addEventListener('change',()=>{try{if(servers.includes(serverInput.value))localStorage.setItem('jjung-server-pref',serverInput.value);else localStorage.removeItem('jjung-server-pref');}catch{}});
- scheduleUI();pullSchedule();pullRanks();setInterval(pullSchedule,300000);setInterval(pullRanks,60000);document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{void pullRanks();}));
+ scheduleUI();renderRankStatus();pullSchedule();pullRanks();setInterval(pullSchedule,300000);setInterval(pullRanks,300000);document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{renderRankStatus();void pullRanks();}));
  window.addEventListener('hashchange',pullRanks);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){void pullRanks();}});
 })();
