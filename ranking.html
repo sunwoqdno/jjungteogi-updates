@@ -6,11 +6,10 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080d18">
   <meta name="description" content="쭝터기 참여자 랭킹">
-  <meta name="ranking-endpoint" content="https://tqhrhrkkucdnrvotmdea.supabase.co/functions/v1/jjung-rank-beta">
   <title>랭킹 | 쭝터기</title>
   <link rel="icon" type="image/svg+xml" href="jjungteogi-j.svg">
   <link rel="stylesheet" href="ranking.css">
-  <script src="ranking-medals.js?v=rp-board-4" defer></script>
+  <script src="ranking-static-medals.js?v=1" defer></script>
   <style>
     .ranking-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px;border-bottom:1px solid var(--stroke)}
     .ranking-groups button{min-height:44px;font:inherit;font-size:15px;font-weight:800;border:1px solid var(--stroke);border-radius:10px;background:none;color:var(--muted);cursor:pointer}
@@ -71,7 +70,7 @@
   <div class="hero">
     <div class="eyebrow">AION2 · JJUNGTEOGI</div>
     <h1>쭝터기 참여자 <span>랭킹</span></h1>
-    <p>쭝터기가 관측한 획득 RP 기준 상위 50위입니다. 같은 기간의 처치·어시스트를 함께 표시합니다. 한국 시간 매시 정각에 갱신되며, 아이온2 공식 순위가 아닙니다.</p>
+    <p>쭝터기가 관측한 획득 RP 기준 상위 50위입니다. 같은 기간의 처치·어시스트를 함께 표시합니다. 마지막으로 공개된 집계를 표시하며, 아이온2 공식 순위가 아닙니다.</p>
   </div>
   <div class="ranking-panel">
     <div class="periods" id="kill-periods" role="tablist" aria-label="랭킹 기간">
@@ -91,6 +90,5 @@
   </div>
   <p class="privacy">랭킹 참여자만 표시합니다. 닉네임 공개에 동의하지 않은 참여자는 마지막 한 글자가 *로 표시됩니다.</p>
 </main>
-  <script src="page-opens.js?v=1" defer></script>
 </body>
 </html>
