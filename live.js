@@ -51,11 +51,14 @@
   if(Date.now()-rankChecked<300000)return;
   rankChecked=Date.now();rankInFlight=true;
   try{
-   const r=await fetch(rankSnapshot,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(8000)});
-   if(!r.ok)throw Error('rank snapshot fetch');
-   const snapshot=parseRankSnapshot(await r.text());
-   window.RANKS=JjungLiveContract.individuallyMerge(RANKS,snapshot,rankPeriods);
-   podium($('homePodium'),rows('rp-week'));rank();renderRankStatus();window.dispatchEvent(new Event('jjung-data-refresh'));
+   const raw=window.JjungPublicRankFeed?await window.JjungPublicRankFeed.fetchText():await fetch(rankSnapshot,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error('rank snapshot fetch');return r.text();});
+   const snapshot=parseRankSnapshot(raw);
+   const previous=RANKS;
+   const next=JjungLiveContract.individuallyMerge(previous,snapshot,rankPeriods);
+   const changed=rankPeriods.some(p=>JSON.stringify(previous.find(v=>v.p===p)?.data?.rows)!==JSON.stringify(next.find(v=>v.p===p)?.data?.rows));
+   window.RANKS=next;
+   if(changed){podium($('homePodium'),rows('rp-week'));rank();window.dispatchEvent(new Event('jjung-data-refresh'));}
+   renderRankStatus();
   }catch{renderRankStatus();}finally{rankInFlight=false;}
  }
  const serverInput=$('serverSelect');
