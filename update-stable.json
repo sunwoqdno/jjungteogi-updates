@@ -3,10 +3,10 @@
   "status": "online",
   "channel": "stable",
   "latest": {
-    "version": "0.9.156",
-    "download_url": "https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.156/Jjungteogi.exe",
-    "sha256": "7f5cc8f881f0b6b9166981b952d08923a936551985dfcab040f85c17c98d8455",
-    "size_bytes": 82337214,
-    "release_notes": ""
+    "version": "0.9.157",
+    "download_url": "https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.157/Jjungteogi.exe",
+    "sha256": "2738e82ace106e05ccc40faba2e8bcaa042aa1286c566182259a4dfa9aba176c",
+    "size_bytes": 82346282,
+    "release_notes": "- 교전기록 저장을 개선했습니다.\n- 대규모 교전에서 상대 직업 판정을 보완했습니다."
   }
 }
