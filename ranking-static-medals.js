@@ -149,10 +149,11 @@
     lastAttempt=now;
     if(!snapshots)showState('랭킹을 불러오는 중이에요.');
     const job=(async()=>{
-      const url=new URL('./ranks.js',location.href);
-      const r=await fetch(url,{credentials:'omit',cache:'no-cache',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
-      if(!r.ok||Number(r.headers.get('content-length')||0)>MAX)throw Error('snapshot unavailable');
-      const parsed=parsedSnapshot(await r.text());
+      const raw=window.JjungPublicRankFeed?await window.JjungPublicRankFeed.fetchText():await fetch(new URL('./ranks.js',location.href),{credentials:'omit',cache:'no-cache',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)}).then(r=>{
+        if(!r.ok||Number(r.headers.get('content-length')||0)>MAX)throw Error('snapshot unavailable');
+        return r.text();
+      });
+      const parsed=parsedSnapshot(raw);
       if(snapshots&&[...parsed].some(([k,d])=>Date.parse(d.updated_at)<Date.parse(snapshots.get(k).updated_at)))throw Error('snapshot time went backward');
       snapshots=parsed;
     })();
