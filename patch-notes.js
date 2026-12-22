@@ -1,4 +1,4 @@
-/* Concise paraphrases of the 2026-12-09 production patch; upcoming changes excluded. */
+/* Confirmed patches and explicitly labeled CM previews; scheduled dates do not imply applied status. */
 (() => {
 'use strict';
 const notes=Object.freeze({
@@ -21,7 +21,7 @@ function sectionsFor(job,raw,today){
  const local=notes[job]&&{date:confirmedDate,board:'update',article:confirmedArticle,items:notes[job],label:job==='수호성'||job==='살성'?'연출 변경':'정식 업데이트'};
  const staged=[['presentation','연출 변경'],['correction','오류 수정'],['preview','밸런스 변경']].flatMap(([key,label])=>{
    const raw=candidate?.[key],entry=record(raw,raw?.summary);
-   if(!entry||entry.date<(local?.date||base?.date||'')||!((raw.status==='confirmed'||raw.status==='applied')&&entry.date<=today||raw.status==='planned'&&entry.date>today))return [];
+   if(!entry||entry.date<(local?.date||base?.date||'')||!((raw.status==='confirmed'||raw.status==='applied')&&entry.date<=today||raw.status==='planned'))return [];
    return [{...entry,label:label+(raw.status==='planned'?' 예정':''),planned:raw.status==='planned'}];
  });
  const list=[...staged];
@@ -42,6 +42,10 @@ const koreaToday=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 for(const [region] of views)region.setAttribute('aria-live','polite');
 function renderView(region){
  const sections=sectionsFor(current,feed,koreaToday());
+ if(region.id==='jobNotice'){
+  const upcoming=record(feed?.gamePreview,feed?.gamePreview?.summary);
+  if(upcoming&&feed.gamePreview.status==='planned')sections.unshift({...upcoming,label:'전체 업데이트 예정',planned:true});
+ }
  const heading=document.createElement('strong');heading.textContent=current;
  const nodes=[heading];
  for(const p of sections){
