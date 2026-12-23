@@ -1,149 +1,150 @@
 {
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-09",
+  "verifiedAt": "2026-12-23",
   "timezone": "Asia/Seoul",
   "region": "KR",
   "matching": {
     "groups": [
       {
         "group": 1,
-        "west": "네자칸",
-        "east": "카이시넬",
+        "west": "시엘",
+        "east": "이슈타르",
         "slot": 1
       },
       {
         "group": 2,
-        "west": "유스티엘",
-        "east": "루미엘",
-        "slot": 1
-      },
-      {
-        "group": 3,
-        "west": "프레기온",
+        "west": "바이젤",
         "east": "파프니르",
         "slot": 1
       },
       {
+        "group": 3,
+        "west": "아리엘",
+        "east": "바바룽",
+        "slot": 1
+      },
+      {
         "group": 4,
-        "west": "나니아",
-        "east": "하달",
+        "west": "네몬",
+        "east": "루미엘",
         "slot": 1
       },
       {
         "group": 5,
-        "west": "페르노스",
-        "east": "무닌",
+        "west": "타하바타",
+        "east": "히타니에",
         "slot": 1
       },
       {
         "group": 6,
-        "west": "바카르마",
-        "east": "이스할겐",
+        "west": "다미누",
+        "east": "포에타",
         "slot": 1
       },
       {
         "group": 7,
-        "west": "티아마트",
-        "east": "마르쿠탄",
+        "west": "챈가룽",
+        "east": "하달",
         "slot": 1
       },
       {
         "group": 8,
-        "west": "트리니엘",
-        "east": "에레슈키갈",
+        "west": "네자칸",
+        "east": "카이시넬",
         "slot": 2
       },
       {
         "group": 9,
-        "west": "아리엘",
-        "east": "지켈",
+        "west": "마르쿠탄",
+        "east": "아스펠",
         "slot": 2
       },
       {
         "group": 10,
-        "west": "메스람타에다",
-        "east": "브리트라",
+        "west": "프레기온",
+        "east": "지켈",
         "slot": 2
       },
       {
         "group": 11,
-        "west": "루드라",
-        "east": "오다르",
-        "slot": 2
-      },
-      {
-        "group": 12,
-        "west": "다미누",
+        "west": "나니아",
         "east": "콰이링",
         "slot": 2
       },
       {
-        "group": 13,
-        "west": "챈가룽",
+        "group": 12,
+        "west": "울고른",
         "east": "크로메데",
         "slot": 2
       },
       {
+        "group": 13,
+        "west": "카사카",
+        "east": "젠카카",
+        "slot": 2
+      },
+      {
         "group": 14,
-        "west": "인드나흐",
-        "east": "울고른",
+        "west": "코치룽",
+        "east": "이스라펠",
         "slot": 2
       },
       {
         "group": 15,
-        "west": "시엘",
-        "east": "이스라펠",
+        "west": "트리니엘",
+        "east": "이스할겐",
         "slot": 3
       },
       {
         "group": 16,
-        "west": "바이젤",
-        "east": "네몬",
+        "west": "유스티엘",
+        "east": "인드나흐",
         "slot": 3
       },
       {
         "group": 17,
-        "west": "아스펠",
-        "east": "젠카카",
+        "west": "메스람타에다",
+        "east": "브리트라",
         "slot": 3
       },
       {
         "group": 18,
-        "west": "히타니에",
-        "east": "루터스",
+        "west": "루드라",
+        "east": "무닌",
         "slot": 3
       },
       {
         "group": 19,
-        "west": "타하바타",
-        "east": "포에타",
+        "west": "루터스",
+        "east": "페르노스",
         "slot": 3
       },
       {
         "group": 20,
-        "west": "카사카",
-        "east": "바바룽",
+        "west": "바카르마",
+        "east": "에레슈키갈",
         "slot": 3
       },
       {
         "group": 21,
-        "west": "코치룽",
-        "east": "이슈타르",
+        "west": "티아마트",
+        "east": "오다르",
         "slot": 3
       }
     ],
-    "source": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b17e588321f23071b285bb7",
-    "status": "12월 9일 오전 10시부터 적용되는 매칭표",
-    "effectiveFrom": "2026-12-09T10:00:00+09:00"
+    "source": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b2a6640792f576aeb656523",
+    "status": "12월 23일 정기점검 후 적용되는 4차 매칭표",
+    "effectiveFrom": "2026-12-23T09:30:00+09:00",
+    "effectiveUntil": "2027-01-06T00:00:00+09:00"
   },
   "sourceLinks": [
     {
-      "name": "12월 9일 서버 매칭표 (공식)",
-      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b17e588321f23071b285bb7"
+      "name": "12월 23일 4차 서버 매칭표 (공식)",
+      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b2a6640792f576aeb656523"
     },
     {
-      "name": "12월 9일 점검 안내 (공식)",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b17e3302882fec9dc91af37"
+      "name": "12월 23일 정식 업데이트 (공식)",
+      "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b2acfb8792f576aeb65654b"
     },
     {
       "name": "11월 11일 패치 노트(인벤 게재)",
@@ -172,9 +173,9 @@
         6
       ],
       "groupTimes": [
-        "22:00",
-        "22:30",
-        "23:00"
+        "21:20",
+        "21:40",
+        "22:00"
       ],
       "confidence": "patch",
       "note": "수·토 / 서버 매칭 그룹에 따라 시간 변경"
@@ -188,9 +189,9 @@
         0
       ],
       "groupTimes": [
-        "22:00",
-        "22:30",
-        "23:00"
+        "21:20",
+        "21:40",
+        "22:00"
       ],
       "confidence": "patch",
       "note": "금·일 / 서버 매칭 그룹에 따라 시간 변경"
