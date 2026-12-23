@@ -45,6 +45,7 @@ function renderView(region){
  if(region.id==='jobNotice'){
   const upcoming=record(feed?.gamePreview,feed?.gamePreview?.summary);
   if(upcoming&&feed.gamePreview.status==='planned')sections.unshift({...upcoming,label:'전체 업데이트 예정',planned:true});
+  else if(upcoming&&['confirmed','applied'].includes(feed.gamePreview.status)&&upcoming.date<=koreaToday())sections.unshift({...upcoming,label:'전체 업데이트 확정',planned:false});
  }
  const heading=document.createElement('strong');heading.textContent=current;
  const nodes=[heading];
