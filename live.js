@@ -8,6 +8,9 @@
  servers=[...new Set(SCHEDULE.matching.groups.flatMap(g=>[g.west,g.east]))].sort((a,b)=>a.localeCompare(b,'ko'));
  $('serverSelect').innerHTML=options(servers,'서버 선택');$('serverSelect').value=servers.includes(old)?old:'네자칸';
  $('rankServer').innerHTML=options(servers,'전체 서버');$('rankServer').value=servers.includes(rs)?rs:'전체 서버';
+ const officialLink=document.querySelector('#schedule .abyss-match-panel .section-title a');
+ const officialSource=SCHEDULE.matching.source;
+ if(officialLink&&typeof officialSource==='string'&&/^https:\/\/aion2\.plaync\.com\/ko-kr\/board\/(?:cm_story|update|notice)\/view\?articleId=[a-f0-9]{24}$/.test(officialSource))officialLink.href=officialSource;
  schedule(); window.JjungRenderAbyssMatchBoard?.();
  };
  async function pullSchedule(){
