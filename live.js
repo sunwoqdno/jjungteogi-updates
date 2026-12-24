@@ -48,7 +48,7 @@
   });
  }
  async function pullRanks(){
-  if(document.hidden||rankInFlight)return;
+  if(window.JJUNG_RANK_PAUSED===true||document.hidden||rankInFlight)return;
   const current=document.querySelector('.page:not(.hidden)')?.id||'home';
   if(!JjungLiveContract.rankTargets(current,period).length)return;
   if(Date.now()-rankChecked<300000)return;
