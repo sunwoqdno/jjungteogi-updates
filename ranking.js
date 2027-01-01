@@ -45,7 +45,7 @@
       }
       fragment.append(tr);
     }
-    scoreLabel.textContent = period === 'cube' ? '개봉 수' : period.startsWith('assist-') ? '어시스트' : '처치';
+    scoreLabel.textContent = period.startsWith('assist-') ? '어시스트' : '처치';
     tbody.replaceChildren(fragment);
     state.hidden = true;
     table.hidden = false;
