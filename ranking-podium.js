@@ -83,7 +83,7 @@
       showState('표시할 랭킹이 아직 없어요.');
       return;
     }
-    const unit = period === 'cube' ? '개봉 수' : period.startsWith('assist-') ? '어시스트' : '처치';
+    const unit = period.startsWith('assist-') ? '어시스트' : '처치';
     renderPodium(limited.filter(row => row.rank <= 3), unit);
     const fragment = document.createDocumentFragment();
     let remaining = 0;
