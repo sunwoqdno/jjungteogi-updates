@@ -3,10 +3,10 @@
   "status": "online",
   "channel": "stable",
   "latest": {
-    "version": "0.9.157",
-    "download_url": "https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.157/Jjungteogi.exe",
-    "sha256": "2738e82ace106e05ccc40faba2e8bcaa042aa1286c566182259a4dfa9aba176c",
-    "size_bytes": 82346282,
-    "release_notes": "- 교전기록 저장을 개선했습니다.\n- 대규모 교전에서 상대 직업 판정을 보완했습니다."
+    "version": "0.9.158",
+    "download_url": "https://github.com/sunwoqdno/jjungteogi-updates/releases/download/v0.9.158/Jjungteogi.exe",
+    "sha256": "fe538263f5475911a115593f4f21a5c661d55e3b186aa5a2826dc5beea9e6d26",
+    "size_bytes": 82260957,
+    "release_notes": "1. 히든큐브 탐지·알림·설정 메뉴 삭제\n2. 장비 조회에 상대 HP 게이지와 스킬·스탯 정보 추가\n3. 교전 기록·분석 및 상대별 비교 개선\n4. 화면 숨김·표시 및 UI 반응 속도 개선\n5. 대규모 교전 처리 및 오류 로그 안정성 개선"
   }
 }
